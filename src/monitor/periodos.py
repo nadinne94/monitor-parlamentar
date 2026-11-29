@@ -19,3 +19,16 @@ def limites_do_mes(mes: str) -> tuple[date, date]:
     ano, numero = (int(parte) for parte in mes.split("-"))
     ultimo_dia = calendar.monthrange(ano, numero)[1]
     return date(ano, numero, 1), date(ano, numero, ultimo_dia)
+
+
+MESES_DE_DESPESA = 5
+
+
+def janela_de_despesas(meses: list[str]) -> list[str]:
+    """Os meses de despesa de uma execução: os 5 meses que terminam no último mês pedido.
+
+    A janela é maior que a das outras métricas porque um mês de despesas só fecha 90 dias
+    depois de terminar e precisa aparecer fechado no site (ADR-009, seções 2 e 4).
+    """
+    ultimo = date.fromisoformat(f"{meses[-1]}-01")
+    return meses_a_processar(ultimo, quantidade=MESES_DE_DESPESA)

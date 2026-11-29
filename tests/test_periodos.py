@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from monitor.periodos import limites_do_mes, meses_a_processar
+from monitor.periodos import janela_de_despesas, limites_do_mes, meses_a_processar
 
 
 @pytest.mark.parametrize(
@@ -31,3 +31,20 @@ def test_quantidade_configuravel():
 )
 def test_limites_do_mes(mes, esperado):
     assert limites_do_mes(mes) == esperado
+
+
+@pytest.mark.parametrize(
+    ("meses", "esperado"),
+    [
+        (
+            ["2026-09", "2026-10", "2026-11"],
+            ["2026-07", "2026-08", "2026-09", "2026-10", "2026-11"],
+        ),
+        (
+            ["2026-12", "2027-01", "2027-02"],
+            ["2026-10", "2026-11", "2026-12", "2027-01", "2027-02"],
+        ),
+    ],
+)
+def test_despesas_usam_os_ultimos_cinco_meses(meses, esperado):
+    assert janela_de_despesas(meses) == esperado
