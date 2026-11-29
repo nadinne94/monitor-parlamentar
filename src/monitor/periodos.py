@@ -29,6 +29,9 @@ def janela_de_despesas(meses: list[str]) -> list[str]:
 
     A janela é maior que a das outras métricas porque um mês de despesas só fecha 90 dias
     depois de terminar e precisa aparecer fechado no site (ADR-009, seções 2 e 4).
+    Um único mês pedido (`--mes`) fica sozinho: quem pediu um mês quer só aquele.
     """
+    if len(meses) <= 1:
+        return meses
     ultimo = date.fromisoformat(f"{meses[-1]}-01")
     return meses_a_processar(ultimo, quantidade=MESES_DE_DESPESA)

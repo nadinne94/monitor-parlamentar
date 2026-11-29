@@ -48,3 +48,7 @@ def test_limites_do_mes(mes, esperado):
 )
 def test_despesas_usam_os_ultimos_cinco_meses(meses, esperado):
     assert janela_de_despesas(meses) == esperado
+
+
+def test_um_mes_pedido_fica_sozinho_nas_despesas():
+    assert janela_de_despesas(["2026-08"]) == ["2026-08"]
