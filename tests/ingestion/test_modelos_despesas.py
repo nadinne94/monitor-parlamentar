@@ -110,3 +110,11 @@ def test_rejeita_competencia_ou_categoria_invalida(item_despesa, campo, valor):
 
     with pytest.raises(ValidationError):
         DespesaApi.model_validate(item_despesa)
+
+
+def test_aceita_glosa_nula(item_despesa):
+    item_despesa["valorGlosa"] = None
+
+    despesa = DespesaApi.model_validate(item_despesa)
+
+    assert despesa.valor_glosa is None
