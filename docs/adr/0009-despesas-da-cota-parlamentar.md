@@ -42,7 +42,7 @@ Despesas são o tema mais sujeito a insinuações. Um valor com o sinal errado, 
 
 - A **data de fechamento** de um mês é o seu último dia mais **90 dias**, o prazo da norma para apresentar o comprovante. Um mês está **fechado** quando a data da coleta é posterior à data de fechamento. Exemplo: outubro de 2026 tem data de fechamento em 29/01/2027 e aparece como fechado nas coletas a partir de 30/01/2027.
 - A conta usa a data da coleta (`_carregado_em`), e não a data de hoje, para que o mesmo dado bruto dê sempre o mesmo resultado, inclusive no CI.
-- O critério vem da norma, e não da observação. A segunda coleta do spike (27/11/2026) e o histórico diário da release (ADR-006) vão mostrar a defasagem real; se ela for diferente, este ADR é atualizado.
+- O critério vem da norma, e não da observação. A segunda coleta do spike (feita em 29/11/2026) e o histórico diário da release (ADR-006) vão mostrar a defasagem real; se ela for diferente, este ADR é atualizado.
 - Fechado quer dizer que acabou o prazo para novos comprovantes. A norma não fixa prazo para glosas, então um valor de um mês fechado ainda pode mudar.
 
 ### 5. O valor
@@ -134,4 +134,4 @@ Cada premissa tirada dos dados reais tem um teste que para o build no dia em que
 
 - **A janela das despesas passou de 4 para 5 meses**, ao planejar a ingestão. O site só mostra os meses coletados na execução atual. Com 4 meses, um mês sairia da janela um ou dois dias depois da data de fechamento, e quase nunca apareceria fechado. Com 5, o mês mais antigo da janela aparece fechado por cerca de um mês.
 - Mostrar no site os meses anteriores à janela, recuperando da release os arquivos já coletados, resolveria a questão para todas as métricas. Ficou no backlog do roadmap.
-- **A API pode mandar a glosa nula**, caso que o spike não registrou e que apareceu na primeira coleta de 5 meses. A ingestão guarda o nulo, como na fonte, e o dbt o trata como glosa zero.
+- **A segunda coleta do spike S6 (29/11/2026) confirmou o critério de 90 dias** da seção 4: os meses dentro do prazo continuaram recebendo lançamentos, e o único mês já fechado recebeu 1 em 2.560. A defasagem continua acompanhada pelas cópias diárias da release.
