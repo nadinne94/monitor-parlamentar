@@ -67,8 +67,18 @@ https://www.camara.leg.br/cotas/Ano-2026.csv.zip
 
 - **A curva não separa a defasagem do calendário:** janeiro é recesso, e agosto e setembro coincidem com a campanha eleitoral. Outubro já tem quase tantos deputados com despesa quanto junho; novembro, ainda em andamento, tem 34 de 53.
 - **O `codDocumento` não serve como relógio:** a correlação com a data do documento é de 0,028. A estimativa de defasagem por ele foi descartada.
-- **Medida direta (segunda coleta):** a fazer em 27/11/2026, com o mesmo script; o resultado entra como uma atualização desta nota.
+- **Medida direta (segunda coleta, 29/11/2026):** a primeira coleta do pipeline (Passo 5 do Incremento 4), 9 dias depois desta nota, com a mesma API e a lista de deputados em exercício.
 
+| Competência | 20/11 | 29/11 | Diferença | Fechamento (ADR-009) |
+|---|---|---|---|---|
+| 2026-07 | 2.559 | 2.560 | +1 | 29/10/2026 |
+| 2026-08 | 1.690 | 1.719 | +29 | 29/11/2026 |
+| 2026-09 | 970 | 1.001 | +31 | 29/12/2026 |
+| 2026-10 | 1.049 | 1.120 | +71 | 29/01/2027 |
+| 2026-11 | 224 | 363 | +139 | mês em andamento |
+
+- **Os lançamentos chegam durante todo o prazo da norma e quase param depois dele.** Agosto, no último dia do prazo, ainda ganhou 29 lançamentos (1,7%); julho, um mês depois do fechamento, ganhou 1 em 2.560. O critério de 90 dias se confirma.
+- **Limites:** uma medida só, de 9 dias, com a diferença líquida de lançamentos e sem os valores, que a primeira coleta não guardou por competência. As próximas comparações usam as cópias diárias da release (ADR-006).
 ## Glosas, valores negativos e restituições
 
 - **Na API, o sinal do líquido está invertido em quase todas as categorias:** em 7.751 despesas, `valorLiquido = −(valorDocumento − valorGlosa)`. As exceções, com o sinal esperado (1.316 despesas), são as passagens aéreas (SIGEPA e RPA) e a complementação do auxílio-moradia.
@@ -119,7 +129,7 @@ https://www.camara.leg.br/cotas/Ano-2026.csv.zip
 
 1. **Fonte: nenhuma basta sozinha.** O arquivo anual tem o sinal correto do líquido (menos no auxílio-moradia), sai numa única requisição, traz também quem saiu da bancada e é atualizado diariamente. Mas não traz nenhuma passagem SIGEPA, e traz o CPF do deputado e o nome de passageiros, que teriam de ser descartados na ingestão. A API traz as passagens SIGEPA, mas inverte o sinal do líquido na maior parte das categorias, sem documentação, e só alcança os deputados da lista consultada. Decidir entre o arquivo mais a API só para as passagens SIGEPA, ou a API para tudo, com uma regra de sinal por categoria.
 2. **`mes_ref` é a competência** (`ano` e `mes`), e não a data do documento: é o que os filtros da API e o arquivo usam, e a data falta em telefonia e auxílio-moradia.
-3. **`mes_fechado`:** o critério de partida é o prazo da norma, 90 dias contados do fim do mês de competência, a confirmar com a segunda coleta. Consequência: o reprocessamento das despesas precisa cobrir pelo menos 4 meses, e o ADR-007 usa 3.
+3. **`mes_fechado`:** o critério de partida é o prazo da norma, 90 dias contados do fim do mês de competência, confirmado pela segunda coleta (29/11/2026). Consequência: o reprocessamento das despesas precisa cobrir pelo menos 4 meses, e o ADR-007 usa 3.
 4. **O teste `valor_liquido >= 0` não vale como está:** há negativos legítimos (créditos de passagens). Avaliar no lugar dele um teste de que negativos só aparecem em categorias conhecidas e outro de consistência (`líquido = documento − glosa`, exceto documentos divididos). O auxílio-moradia precisa de uma regra própria, porque o sinal dele é o oposto do das demais categorias nas duas fontes.
 5. **O total do mês soma o líquido**, nunca o valor do documento.
 6. **CPF:** mascarar na ingestão, antes de gravar o Parquet, porque o bruto é publicado na release; inclusive o CPF dentro do nome de um MEI. **O site não deve linkar o comprovante das despesas com CPF**, porque a imagem mostra o CPF por inteiro (e, no exemplo, o endereço residencial da deputada). Decidir se também deixa de linkar os demais comprovantes, apontando para a página oficial de gastos do deputado na Câmara.
