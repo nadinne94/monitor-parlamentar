@@ -215,6 +215,7 @@ Cada item vira um novo incremento, com spike e ADR quando necessário:
 - Cruzamento das despesas da cota parlamentar com os dados abertos de CNPJ da Receita Federal (contexto sobre os fornecedores), com cuidado com LGPD e com a apresentação de fatos, não de acusações.
 - Publicação dos dados tratados (marts) como dataset aberto no Hugging Face (ver ADR-006).
 - Marcar o mês corrente como parcial no site, enquanto ele estiver em andamento.
+- Histórico no site: mostrar os meses anteriores à janela de reprocessamento, recuperando da release os arquivos já coletados. Hoje o site só mostra os meses coletados na execução (ver a atualização do ADR-009).
 ## Revisão do roadmap
 
 Revisar este documento ao fim de cada incremento: atualizar estimativas com o tempo real gasto e reordenar o backlog se necessário. Mudanças de escopo do MVP exigem atualização do ADR-001.

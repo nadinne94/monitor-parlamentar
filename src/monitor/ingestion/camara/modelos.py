@@ -114,7 +114,8 @@ class DespesaApi(BaseModel):
     data_documento: datetime | None = Field(default=None, alias="dataDocumento")
     num_documento: str | None = Field(default=None, alias="numDocumento")
     valor_documento: Decimal | None = Field(default=None, alias="valorDocumento")
-    valor_glosa: Decimal = Field(default=Decimal(0), alias="valorGlosa")
+    # A API às vezes manda null; o valor fica nulo, como na fonte (ADR-009, seção 5).
+    valor_glosa: Decimal | None = Field(default=None, alias="valorGlosa")
     valor_liquido: Decimal = Field(alias="valorLiquido")
     url_documento: str | None = Field(default=None, alias="urlDocumento")
     nome_fornecedor: str | None = Field(default=None, alias="nomeFornecedor")

@@ -30,9 +30,14 @@ def test_camara_api_ingere_deputados_e_os_meses_pedidos(tmp_path, monkeypatch):
         chamadas.append(("votacoes", mes))
         return [pasta / f"{tabela}_{mes}.parquet" for tabela in ("votacoes", "votos", "afetadas")]
 
+    def despesas_falso(cliente, uf: str, mes: str, pasta: Path) -> list[Path]:
+        chamadas.append(("despesas", uf, mes))
+        return [pasta / f"despesas_{mes}.parquet"]
+
     monkeypatch.setattr("monitor.ingestion.fontes.ingerir_deputados", deputados_falso)
     monkeypatch.setattr("monitor.ingestion.fontes.ingerir_proposicoes", proposicoes_falso)
     monkeypatch.setattr("monitor.ingestion.fontes.ingerir_votacoes", votacoes_falso)
+    monkeypatch.setattr("monitor.ingestion.fontes.ingerir_despesas", despesas_falso)
     meses = ["2026-09", "2026-10"]
 
     arquivos = ingerir_camara_api({"uf": "MG"}, tmp_path, meses)
@@ -43,6 +48,11 @@ def test_camara_api_ingere_deputados_e_os_meses_pedidos(tmp_path, monkeypatch):
         ("votacoes", "2026-09"),
         ("proposicoes", "MG", "2026-10"),
         ("votacoes", "2026-10"),
+        ("despesas", "MG", "2026-06"),
+        ("despesas", "MG", "2026-07"),
+        ("despesas", "MG", "2026-08"),
+        ("despesas", "MG", "2026-09"),
+        ("despesas", "MG", "2026-10"),
     ]
     assert all(arquivo.parent == tmp_path / "camara_api" for arquivo in arquivos)
     assert [arquivo.stem for arquivo in arquivos] == tabelas_da_fonte("camara_api", meses)
@@ -70,4 +80,9 @@ def test_tabelas_da_fonte_inclui_as_mensais_de_cada_mes():
         "votacoes_2026-10",
         "votos_2026-10",
         "afetadas_2026-10",
+        "despesas_2026-06",
+        "despesas_2026-07",
+        "despesas_2026-08",
+        "despesas_2026-09",
+        "despesas_2026-10",
     ]
