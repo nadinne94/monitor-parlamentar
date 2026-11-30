@@ -31,7 +31,8 @@ Despesas são o tema mais sujeito a insinuações. Um valor com o sinal errado, 
 
 - Uma consulta por deputado e mês, **sempre com `ano` e `mes`**: sem eles, a API aplica um recorte padrão de cerca de seis meses.
 - Páginas de 100 itens, o máximo que a API aceita.
-- Cada execução reprocessa os **últimos 4 meses** (o atual e os 3 anteriores), e não os 3 do ADR-007: um mês só fecha cerca de três meses depois de terminar (seção 4) e precisa ser coletado de novo até lá.
+- Cada execução reprocessa os **últimos 5 meses** (o atual e os 4 anteriores), e não os 3 do ADR-007: um mês só fecha cerca de três meses depois de terminar (seção 4) e precisa ser coletado de novo até lá. Como o site só mostra os meses coletados na execução, a janela vai um mês além do fechamento, para que o mês mais antigo apareça fechado por cerca de um mês.
+- Com `--mes`, só o mês pedido é coletado.
 
 ### 3. O mês de referência
 
@@ -126,6 +127,11 @@ Cada premissa tirada dos dados reais tem um teste que para o build no dia em que
 
 **Negativas / riscos**
 - As despesas de deputados que saíram da bancada ficam de fora até o Incremento 6, como nas outras métricas.
-- O reprocessamento de 4 meses faz cerca de 212 consultas por execução (53 × 4), mais as páginas extras. No spike, 318 consultas levaram 44 segundos.
+- O reprocessamento de 5 meses faz cerca de 265 consultas por execução (53 × 5), mais as páginas extras. No spike, 318 consultas levaram 44 segundos.
 - Um mês fica aberto por cerca de três meses. O relatório de fevereiro de 2027 vai mostrar as despesas com o aviso de mês aberto até o fim de maio de 2027.
-- O seed precisa ser atualizado quando surgir uma categoria nova; o build avisa.
+
+## Atualização (novembro de 2026)
+
+- **A janela das despesas passou de 4 para 5 meses**, ao planejar a ingestão. O site só mostra os meses coletados na execução atual. Com 4 meses, um mês sairia da janela um ou dois dias depois da data de fechamento, e quase nunca apareceria fechado. Com 5, o mês mais antigo da janela aparece fechado por cerca de um mês.
+- Mostrar no site os meses anteriores à janela, recuperando da release os arquivos já coletados, resolveria a questão para todas as métricas. Ficou no backlog do roadmap.
+- **A API pode mandar a glosa nula**, caso que o spike não registrou e que apareceu na primeira coleta de 5 meses. A ingestão guarda o nulo, como na fonte, e o dbt o trata como glosa zero.
