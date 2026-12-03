@@ -83,3 +83,4 @@ Cada item recebe uma categoria a partir do `siglaTipo`:
 ## Atualização (novembro de 2026)
 
 A primeira coleta de setembro e novembro trouxe cinco tipos sem classificação, todos documentos de relatoria apresentados em Plenário: `PRLP`, `PPP`, `PEP`, `PRLE` e `SSP`. Foram classificados como `relatoria`, como os seus equivalentes de comissão. O teste de aviso funcionou como previsto: sinalizou os tipos novos sem interromper o deploy.
+A coleta do fim de novembro trouxe mais sete tipos. Foram classificados pelos exemplos: `SLD` e `SOR` (sugestões de emenda à LDO e ao orçamento) como `relatoria`, por serem emendas a proposições de outros; `RRL` e `REL` (voto do relator e relatório) como `relatoria`; `PFC` (proposta de fiscalização e controle) como `requerimento`; `CAE` (diretrizes de comissão para emendas ao orçamento) como `procedimental`; e `RAT`, sem ementa nem ano na fonte, como `outra`, de forma explícita.
