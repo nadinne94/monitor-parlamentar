@@ -36,3 +36,9 @@ inner join placar as p
 left join {{ ref('stg_camara_api__afetadas') }} as a
     on v.id = a.id_votacao
 where v.nominal
+-- Na urgência de um projeto, a API pode listar o requerimento votado e o projeto: fica a proposição
+-- que não é o objeto da votação, o projeto (ADR-008).
+qualify row_number() over (
+    partition by v.id
+    order by concat(a.sigla_tipo, ' ', a.numero, '/', a.ano) = v.proposicao_objeto nulls first
+) = 1
