@@ -97,3 +97,11 @@ Votações são o dado mais sensível do projeto: um voto mal apresentado pode s
 - **Votação sem lista de votos.** Em novembro, 29 votações responderam 404 na lista de votos. Elas são tratadas como sem votos registrados, como as simbólicas.
 - **Registros automáticos.** Quando o Plenário aprova uma urgência ou um requerimento, a Câmara registra o efeito em cada proposição afetada, e cada registro aparece na lista como uma votação, sem link de evento: mudanças de regime de tramitação de proposições apensadas e réplicas da aprovação de requerimentos (um mesmo requerimento chegou a aparecer 63 vezes). De setembro a novembro de 2026, foram 149 registros sem evento, nenhum com votos. Eles ficam fora da contagem da frase de contexto, e um teste de dados para o build se uma votação nominal aparecer sem evento.
 - O contrato continua na versão 1.2.0: ela ainda não foi publicada em nenhuma release.
+
+
+## Atualização (novembro de 2026): votação com mais de uma proposição afetada
+
+- Na urgência do PLP 299/2026 (votação `2655708-8`, 23/11), a API listou duas proposições afetadas: o requerimento votado (REQ 4504/2026) e o projeto. Na urgência do PL 4921/2026 (`2643915-8`, outubro), tinha listado só o projeto. O teste de dados parou o deploy, como previsto.
+- A `dim_votacao` continua com uma proposição por votação. Quando há mais de uma, fica a que não é o objeto da votação (`proposicaoObjeto`): numa urgência, o projeto, que a descrição oficial não nomeia. As duas urgências aparecem do mesmo jeito no site.
+- O teste passou a parar o build só se sobrar mais de uma proposição além do objeto. Os dados de teste do CI ganharam essa votação.
+- Alternativa rejeitada: mostrar todas as proposições afetadas. Mudaria o grão da `dim_votacao`, o contrato e o site por causa de um caso, e o requerimento já aparece na descrição da votação.
