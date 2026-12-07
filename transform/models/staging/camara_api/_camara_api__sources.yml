@@ -34,3 +34,8 @@ sources:
         config:
           meta:
             external_location: "{{ env_var('MONITOR_DIR_BRUTO', '../data/bruto') }}/camara_api/afetadas_*.parquet"
+      - name: despesas
+        description: "Despesas da cota parlamentar dos deputados de MG, um arquivo por competência (despesas_AAAA-MM.parquet). CPF de pessoa física já mascarado na ingestão (ADR-009, seção 6)."
+        config:
+          meta:
+            external_location: "{{ env_var('MONITOR_DIR_BRUTO', '../data/bruto') }}/camara_api/despesas_*.parquet"
