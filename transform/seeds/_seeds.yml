@@ -25,3 +25,22 @@ seeds:
           - accepted_values:
               arguments:
                 values: ["sim", "nao", "abstencao", "obstrucao", "artigo_17"]
+  - name: mapa_categorias_despesa
+    description: "Nome exibido e correção de sinal de cada categoria de despesa da cota (ADR-009, seção 5)."
+    columns:
+      - name: categoria_original
+        data_tests:
+          - not_null
+          - unique
+      - name: categoria
+        data_tests:
+          - not_null
+      - name: sinal
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [-1, 1]
+                quote: false
+      - name: permite_negativo
+        data_tests:
+          - not_null

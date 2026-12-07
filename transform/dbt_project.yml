@@ -31,3 +31,9 @@ seeds:
       +column_types:
         tipo_voto: varchar
         voto: varchar
+    mapa_categorias_despesa:
+      +column_types:
+        categoria_original: varchar
+        categoria: varchar
+        sinal: integer
+        permite_negativo: boolean
