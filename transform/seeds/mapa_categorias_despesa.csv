@@ -1,0 +1,20 @@
+categoria_original,categoria,sinal,permite_negativo
+COMBUSTÍVEIS E LUBRIFICANTES.,Combustíveis e lubrificantes,-1,false
+"SERVIÇO DE TÁXI, PEDÁGIO E ESTACIONAMENTO","Táxi, pedágio e estacionamento",-1,false
+MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR,Manutenção de escritório de apoio,-1,false
+"HOSPEDAGEM ,EXCETO DO PARLAMENTAR NO DISTRITO FEDERAL.",Hospedagem (exceto do parlamentar no DF),-1,false
+LOCAÇÃO OU FRETAMENTO DE VEÍCULOS AUTOMOTORES,Locação ou fretamento de veículos,-1,false
+TELEFONIA,Telefonia,-1,false
+FORNECIMENTO DE ALIMENTAÇÃO DO PARLAMENTAR,Alimentação do parlamentar,-1,false
+DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.,Divulgação da atividade parlamentar,-1,false
+"PASSAGENS TERRESTRES, MARÍTIMAS OU FLUVIAIS","Passagens terrestres, marítimas ou fluviais",-1,false
+SERVIÇOS POSTAIS,Serviços postais,-1,false
+SERVIÇO DE SEGURANÇA PRESTADO POR EMPRESA ESPECIALIZADA.,Segurança por empresa especializada,-1,false
+PASSAGEM AÉREA - REEMBOLSO,Passagens aéreas (reembolso),-1,false
+LOCAÇÃO OU FRETAMENTO DE AERONAVES,Locação ou fretamento de aeronaves,-1,false
+ASSINATURA DE PUBLICAÇÕES,Assinatura de publicações,-1,false
+"PARTICIPAÇÃO EM CURSO, PALESTRA OU EVENTO SIMILAR","Cursos, palestras e eventos",-1,false
+AQUISIÇÃO DE TOKENS E CERTIFICADOS DIGITAIS,Tokens e certificados digitais,-1,false
+PASSAGEM AÉREA - SIGEPA,Passagens aéreas (SIGEPA),1,true
+PASSAGEM AÉREA - RPA,Passagens aéreas (RPA),1,false
+COMPLEMENTAÇÃO DO AUXÍLIO-MORADIA,Complementação do auxílio-moradia,1,false

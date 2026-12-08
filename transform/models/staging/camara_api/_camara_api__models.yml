@@ -55,3 +55,15 @@ models:
               arguments:
                 to: ref('stg_camara_api__votacoes')
                 field: id
+  - name: stg_camara_api__despesas
+    description: "Lançamentos da cota parlamentar (documento × categoria), com o sinal do líquido como a API publica."
+    columns:
+      - name: id_deputado
+        data_tests:
+          - not_null
+      - name: tipo_despesa
+        data_tests:
+          - not_null
+      - name: valor_liquido
+        data_tests:
+          - not_null
