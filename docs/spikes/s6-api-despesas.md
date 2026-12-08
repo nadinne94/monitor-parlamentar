@@ -79,6 +79,7 @@ https://www.camara.leg.br/cotas/Ano-2026.csv.zip
 
 - **Os lançamentos chegam durante todo o prazo da norma e quase param depois dele.** Agosto, no último dia do prazo, ainda ganhou 29 lançamentos (1,7%); julho, um mês depois do fechamento, ganhou 1 em 2.560. O critério de 90 dias se confirma.
 - **Limites:** uma medida só, de 9 dias, com a diferença líquida de lançamentos e sem os valores, que a primeira coleta não guardou por competência. As próximas comparações usam as cópias diárias da release (ADR-006).
+
 ## Glosas, valores negativos e restituições
 
 - **Na API, o sinal do líquido está invertido em quase todas as categorias:** em 7.751 despesas, `valorLiquido = −(valorDocumento − valorGlosa)`. As exceções, com o sinal esperado (1.316 despesas), são as passagens aéreas (SIGEPA e RPA) e a complementação do auxílio-moradia.
