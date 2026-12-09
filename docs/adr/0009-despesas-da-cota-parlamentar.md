@@ -137,3 +137,7 @@ Cada premissa tirada dos dados reais tem um teste que para o build no dia em que
 - **A segunda coleta do spike S6 (29/11/2026) confirmou o critério de 90 dias** da seção 4: os meses dentro do prazo continuaram recebendo lançamentos, e o único mês já fechado recebeu 1 em 2.560. A defasagem continua acompanhada pelas cópias diárias da release.
 - **A complementação do auxílio-moradia fica positiva, como a API publica** (sinal `1` no seed), e entra no total do mês como gasto. A regra da seção 5 (seguir o sinal negativo do arquivo anual) contradizia a definição da coluna `sinal` e faria o teste de sinal da seção 8 falhar. O significado do sinal no arquivo anual continua em aberto (seção 10). Nos dados de julho a novembro, as 20 glosas nulas são todas dessa categoria.
 - **O teste de sinal aceita líquido zero** nas categorias com sinal `1`: ele só para o build quando o líquido tem o sinal oposto ao do documento.
+- **O `fato_despesa` e o `resumo_despesas_mes` entraram no contrato 1.3.0** (Passo 7). Três detalhes do modelo:
+  - o `url_documento` voltou à staging, porque é coluna do `fato_despesa` no ADR-003; ele já chega nulo para pessoa física, e o site não o exibe (seção 9);
+  - a data da coleta que decide o mês fechado é tirada no fuso de Brasília, e a regra é estrita: uma coleta no próprio dia do fechamento ainda conta o mês como aberto;
+  - o resumo tem uma linha por parlamentar em exercício e competência presente nos dados coletados, com total 0 quando não há lançamentos.
