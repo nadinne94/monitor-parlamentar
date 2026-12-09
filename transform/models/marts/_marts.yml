@@ -314,3 +314,50 @@ models:
         data_type: timestamp with time zone
       - name: _versao_contrato
         data_type: varchar
+  - name: resumo_despesas_mes
+    description: "Uma linha por parlamentar e competência coletada: o total da cota, o número de lançamentos e se o mês já fechou (ADR-009, seções 4 e 7). Contrato canônico (ADR-003)."
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: parlamentar_sk
+        data_type: varchar
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_parlamentar')
+                field: parlamentar_sk
+      - name: mes_ref
+        data_type: date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_mes')
+                field: mes_ref
+      - name: despesa_total
+        data_type: decimal(14,2)
+        description: "Soma do valor líquido corrigido; 0 quando o parlamentar não teve lançamentos no mês."
+        data_tests:
+          - not_null
+      - name: qtd_despesas
+        data_type: bigint
+        data_tests:
+          - not_null
+      - name: data_fechamento
+        data_type: date
+        description: "Último dia do mês mais 90 dias, o prazo da norma para apresentar comprovantes."
+        data_tests:
+          - not_null
+      - name: mes_fechado
+        data_type: boolean
+        description: "Verdadeiro quando a coleta é posterior à data de fechamento."
+        data_tests:
+          - not_null
+      - name: fonte
+        data_type: varchar
+      - name: _carregado_em
+        data_type: timestamp with time zone
+      - name: _versao_contrato
+        data_type: varchar
