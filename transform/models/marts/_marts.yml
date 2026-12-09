@@ -250,3 +250,67 @@ models:
         data_type: varchar
       - name: _versao_contrato
         data_type: varchar
+  - name: fato_despesa
+    description: "Uma linha por lançamento da cota parlamentar (documento × categoria), com o valor no sinal do arquivo anual: gasto positivo, crédito negativo. Contrato canônico (ADR-003, ADR-009)."
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: despesa_sk
+        data_type: varchar
+        data_tests:
+          - not_null
+          - unique
+      - name: parlamentar_sk
+        data_type: varchar
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_parlamentar')
+                field: parlamentar_sk
+      - name: mes_ref
+        data_type: date
+        description: "Competência da despesa (ADR-009, seção 3)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_mes')
+                field: mes_ref
+      - name: data_documento
+        data_type: date
+      - name: categoria
+        data_type: varchar
+        data_tests:
+          - not_null
+      - name: categoria_original
+        data_type: varchar
+        data_tests:
+          - not_null
+      - name: fornecedor_nome
+        data_type: varchar
+        description: "Nulo quando o fornecedor é pessoa física (ADR-009, seção 6)."
+      - name: fornecedor_documento
+        data_type: varchar
+        description: "CNPJ, ou CPF mascarado no formato ***.456.789-**."
+      - name: valor_documento
+        data_type: decimal(12,2)
+      - name: valor_glosa
+        data_type: decimal(12,2)
+        data_tests:
+          - not_null
+      - name: valor_liquido
+        data_type: decimal(12,2)
+        description: "O que saiu da cota, com o sinal corrigido pelo seed mapa_categorias_despesa."
+        data_tests:
+          - not_null
+      - name: url_documento
+        data_type: varchar
+        description: "Nulo quando o fornecedor é pessoa física (ADR-009, seção 6)."
+      - name: fonte
+        data_type: varchar
+      - name: _carregado_em
+        data_type: timestamp with time zone
+      - name: _versao_contrato
+        data_type: varchar

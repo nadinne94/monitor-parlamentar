@@ -13,6 +13,7 @@ select
     valor_documento,
     valor_glosa,
     valor_liquido,
+    url_documento,
     documento_fornecedor,
     nome_fornecedor,
     fornecedor_pessoa_fisica,
