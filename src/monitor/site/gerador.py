@@ -130,6 +130,27 @@ class Proposicao:
 
 
 @dataclass(frozen=True)
+class GastoCategoria:
+    """O total de uma categoria da cota num mês, com o nome do seed (ADR-009, seção 9)."""
+
+    categoria: str
+    lancamentos: int
+    valor: Decimal
+
+
+@dataclass(frozen=True)
+class GastosMes:
+    """Uma linha do resumo_despesas_mes, com as categorias do fato_despesa."""
+
+    mes_ref: date
+    total: Decimal
+    lancamentos: int
+    data_fechamento: date
+    mes_fechado: bool
+    categorias: tuple[GastoCategoria, ...] = ()
+
+
+@dataclass(frozen=True)
 class Parlamentar:
     """Uma linha da dim_parlamentar, com o que o site exibe."""
 
@@ -140,6 +161,7 @@ class Parlamentar:
     url_foto: str | None
     proposicoes: tuple[Proposicao, ...] = ()
     votos: tuple[Voto, ...] = ()
+    gastos: tuple[GastosMes, ...] = ()
 
     def do_mes(self, mes: date, categoria: str, papel: str) -> list[Proposicao]:
         """As proposições do mês, de uma categoria e de um papel de autoria."""
@@ -152,6 +174,10 @@ class Parlamentar:
     def votos_do_mes(self, mes: date) -> list[Voto]:
         """Os votos do parlamentar nas votações nominais do mês."""
         return [v for v in self.votos if v.mes_ref == mes]
+
+    def gastos_do_mes(self, mes: date) -> GastosMes | None:
+        """Os gastos da cota no mês, ou None quando o mês não teve despesas coletadas."""
+        return next((g for g in self.gastos if g.mes_ref == mes), None)
 
 
 @dataclass

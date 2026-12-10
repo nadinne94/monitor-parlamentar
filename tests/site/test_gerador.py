@@ -6,6 +6,7 @@ import pytest
 
 from monitor.site.gerador import (
     DadosSite,
+    GastosMes,
     Parlamentar,
     Proposicao,
     ResumoVotacoes,
@@ -433,3 +434,28 @@ def test_pagina_mostra_a_proposicao_afetada(tmp_path):
 
     html = (tmp_path / "deputados" / "1.html").read_text(encoding="utf-8")
     assert "Sobre: PLP 186/2026, Altera a lei." in html
+
+
+def gastos_de(mes, total="1500.00", lancamentos=3, fechado=True, categorias=()):
+    return GastosMes(
+        mes_ref=mes,
+        total=Decimal(total),
+        lancamentos=lancamentos,
+        data_fechamento=date(2027, 1, 29),
+        mes_fechado=fechado,
+        categorias=categorias,
+    )
+
+
+def test_gastos_do_mes_acha_o_mes_pedido():
+    ana = Parlamentar(
+        "1", "Ana", "PT", "MG", None, gastos=(gastos_de(OUTUBRO), gastos_de(SETEMBRO, "20.00"))
+    )
+
+    assert ana.gastos_do_mes(SETEMBRO).total == Decimal("20.00")
+
+
+def test_gastos_do_mes_sem_coleta_devolve_nada():
+    ana = Parlamentar("1", "Ana", "PT", "MG", None, gastos=(gastos_de(OUTUBRO),))
+
+    assert ana.gastos_do_mes(SETEMBRO) is None
