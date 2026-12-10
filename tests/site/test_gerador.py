@@ -1,10 +1,13 @@
 from datetime import UTC, date, datetime
+from decimal import Decimal
 
 import duckdb
 import pytest
 
 from monitor.site.gerador import (
     DadosSite,
+    GastoCategoria,
+    GastosMes,
     Parlamentar,
     Proposicao,
     ResumoVotacoes,
@@ -14,6 +17,7 @@ from monitor.site.gerador import (
     chave_ordenacao,
     formatar_data_hora,
     formatar_mes,
+    formatar_moeda,
     renderizar,
 )
 
@@ -28,6 +32,19 @@ from monitor.site.gerador import (
 )
 def test_formatar_mes(valor, esperado):
     assert formatar_mes(valor) == esperado
+
+
+@pytest.mark.parametrize(
+    ("valor", "esperado"),
+    [
+        (Decimal("0"), "R$ 0,00"),
+        (Decimal("1234.5"), "R$ 1.234,50"),
+        (Decimal("1836251.49"), "R$ 1.836.251,49"),
+        (Decimal("-10"), "−R$ 10,00"),
+    ],
+)
+def test_formatar_moeda(valor, esperado):
+    assert formatar_moeda(valor) == esperado
 
 
 def test_formatar_data_hora():
@@ -116,8 +133,17 @@ def test_apaga_build_anterior(tmp_path, dados):
 COLETA = datetime(2026, 11, 6, 13, 30, tzinfo=UTC)
 
 
-def criar_banco(caminho, parlamentares, proposicoes=(), votacoes=(), votos=(), resumos=()):
-    """Um banco mínimo, só com as colunas que o site lê da dim_parlamentar e do fato."""
+def criar_banco(
+    caminho,
+    parlamentares,
+    proposicoes=(),
+    votacoes=(),
+    votos=(),
+    resumos=(),
+    resumos_despesas=(),
+    despesas=(),
+):
+    """Um banco mínimo, só com as colunas que o site lê de cada tabela do contrato."""
     with duckdb.connect(str(caminho)) as conexao:
         conexao.execute(
             "create table dim_parlamentar (parlamentar_sk varchar, id_fonte varchar,"
@@ -142,6 +168,15 @@ def criar_banco(caminho, parlamentares, proposicoes=(), votacoes=(), votos=(), r
             "create table resumo_votacoes_mes (mes_ref date, votacoes_plenario bigint,"
             " votacoes_nominais bigint)"
         )
+        conexao.execute(
+            "create table resumo_despesas_mes (parlamentar_sk varchar, mes_ref date,"
+            " despesa_total decimal(14,2), qtd_despesas bigint, data_fechamento date,"
+            " mes_fechado boolean)"
+        )
+        conexao.execute(
+            "create table fato_despesa (parlamentar_sk varchar, mes_ref date,"
+            " categoria varchar, valor_liquido decimal(12,2))"
+        )
         conexao.executemany(
             "insert into dim_parlamentar values (?, ?, ?, ?, ?, ?, ?, ?)", parlamentares
         )
@@ -157,6 +192,12 @@ def criar_banco(caminho, parlamentares, proposicoes=(), votacoes=(), votos=(), r
             conexao.executemany("insert into fato_voto values (?, ?, ?, ?)", votos)
         if resumos:
             conexao.executemany("insert into resumo_votacoes_mes values (?, ?, ?)", resumos)
+        if resumos_despesas:
+            conexao.executemany(
+                "insert into resumo_despesas_mes values (?, ?, ?, ?, ?, ?)", resumos_despesas
+            )
+        if despesas:
+            conexao.executemany("insert into fato_despesa values (?, ?, ?, ?)", despesas)
 
 
 def test_carregar_dados_le_quem_esta_em_exercicio_em_ordem(tmp_path):
@@ -418,3 +459,141 @@ def test_pagina_mostra_a_proposicao_afetada(tmp_path):
 
     html = (tmp_path / "deputados" / "1.html").read_text(encoding="utf-8")
     assert "Sobre: PLP 186/2026, Altera a lei." in html
+
+
+def gastos_de(mes, total="1500.00", lancamentos=3, fechado=True, categorias=()):
+    return GastosMes(
+        mes_ref=mes,
+        total=Decimal(total),
+        lancamentos=lancamentos,
+        data_fechamento=date(2027, 1, 29),
+        mes_fechado=fechado,
+        categorias=categorias,
+    )
+
+
+def test_gastos_do_mes_acha_o_mes_pedido():
+    ana = Parlamentar(
+        "1", "Ana", "PT", "MG", None, gastos=(gastos_de(OUTUBRO), gastos_de(SETEMBRO, "20.00"))
+    )
+
+    assert ana.gastos_do_mes(SETEMBRO).total == Decimal("20.00")
+
+
+def test_gastos_do_mes_sem_coleta_devolve_nada():
+    ana = Parlamentar("1", "Ana", "PT", "MG", None, gastos=(gastos_de(OUTUBRO),))
+
+    assert ana.gastos_do_mes(SETEMBRO) is None
+
+
+def test_carregar_dados_le_os_gastos_e_as_categorias(tmp_path):
+    caminho = tmp_path / "teste.duckdb"
+    criar_banco(
+        caminho,
+        [("sk1", "1", "Ana", "PT", "MG", None, True, COLETA)],
+        resumos_despesas=[("sk1", OUTUBRO, Decimal("1550.00"), 3, date(2027, 1, 29), False)],
+        despesas=[
+            ("sk1", OUTUBRO, "Combustíveis e lubrificantes", Decimal("50.00")),
+            ("sk1", OUTUBRO, "Divulgação da atividade parlamentar", Decimal("1000.00")),
+            ("sk1", OUTUBRO, "Divulgação da atividade parlamentar", Decimal("500.00")),
+        ],
+    )
+
+    dados = carregar_dados(caminho)
+
+    assert dados.parlamentares[0].gastos == (
+        GastosMes(
+            OUTUBRO,
+            Decimal("1550.00"),
+            3,
+            date(2027, 1, 29),
+            False,
+            (
+                GastoCategoria("Divulgação da atividade parlamentar", 2, Decimal("1500.00")),
+                GastoCategoria("Combustíveis e lubrificantes", 1, Decimal("50.00")),
+            ),
+        ),
+    )
+
+
+def test_meses_incluem_os_que_so_tem_despesas(tmp_path):
+    caminho = tmp_path / "teste.duckdb"
+    julho = date(2026, 7, 1)
+    criar_banco(
+        caminho,
+        [("sk1", "1", "Ana", "PT", "MG", None, True, COLETA)],
+        resumos=[(OUTUBRO, 39, 3)],
+        resumos_despesas=[("sk1", julho, Decimal("0"), 0, date(2026, 10, 29), True)],
+    )
+
+    dados = carregar_dados(caminho)
+
+    assert dados.meses == [OUTUBRO, julho]
+
+
+AGOSTO = date(2026, 8, 1)
+
+
+@pytest.fixture
+def dados_com_gastos():
+    categorias = (
+        GastoCategoria("Divulgação da atividade parlamentar", 2, Decimal("1500.00")),
+        GastoCategoria("Combustíveis e lubrificantes", 1, Decimal("50.00")),
+    )
+    ana = Parlamentar(
+        "1",
+        "Ana",
+        "PT",
+        "MG",
+        None,
+        gastos=(
+            gastos_de(OUTUBRO, "1550.00", 3, fechado=False, categorias=categorias),
+            gastos_de(SETEMBRO, "0", 0),
+        ),
+    )
+    return DadosSite(parlamentares=[ana], meses=[OUTUBRO, SETEMBRO, AGOSTO])
+
+
+def trecho_do_mes(html, mes, proximo=None):
+    inicio = html.index(f'id="mes-{mes.isoformat()[:7]}"')
+    fim = html.index(f'id="mes-{proximo.isoformat()[:7]}"') if proximo else len(html)
+    return html[inicio:fim]
+
+
+def test_pagina_mostra_o_total_e_as_categorias(tmp_path, dados_com_gastos):
+    renderizar(dados_com_gastos, tmp_path)
+
+    html = (tmp_path / "deputados" / "1.html").read_text(encoding="utf-8")
+    outubro = trecho_do_mes(html, OUTUBRO, SETEMBRO)
+    assert "<strong>R$ 1.550,00</strong> em 3 lançamentos" in outubro
+    assert "<td>Divulgação da atividade parlamentar</td>" in outubro
+    assert "R$ 1.500,00" in outubro
+    assert outubro.index("Divulgação") < outubro.index("Combustíveis")
+    assert "portal da Câmara" in outubro
+
+
+def test_mes_sem_lancamento_diz_que_nao_houve_gasto(tmp_path, dados_com_gastos):
+    renderizar(dados_com_gastos, tmp_path)
+
+    html = (tmp_path / "deputados" / "1.html").read_text(encoding="utf-8")
+    setembro = trecho_do_mes(html, SETEMBRO, AGOSTO)
+    assert "Nenhum gasto lançado na cota neste mês." in setembro
+    assert "<table" not in setembro
+
+
+def test_mes_aberto_avisa_ate_quando_os_valores_podem_mudar(tmp_path, dados_com_gastos):
+    renderizar(dados_com_gastos, tmp_path)
+
+    html = (tmp_path / "deputados" / "1.html").read_text(encoding="utf-8")
+    outubro = trecho_do_mes(html, OUTUBRO, SETEMBRO)
+    setembro = trecho_do_mes(html, SETEMBRO, AGOSTO)
+    assert "recebe comprovantes deste mês até 29/01/2027" in outubro
+    assert "recebe comprovantes" not in setembro
+
+
+def test_mes_sem_coleta_de_despesas(tmp_path, dados_com_gastos):
+    renderizar(dados_com_gastos, tmp_path)
+
+    html = (tmp_path / "deputados" / "1.html").read_text(encoding="utf-8")
+    agosto = trecho_do_mes(html, AGOSTO)
+    assert "Gastos da cota não coletados para este mês." in agosto

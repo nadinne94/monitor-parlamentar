@@ -8,6 +8,7 @@ import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date, datetime
+from decimal import Decimal
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -38,6 +39,13 @@ MESES = (
 def formatar_mes(valor: date) -> str:
     """date(2027, 2, 1) -> 'fevereiro de 2027'."""
     return f"{MESES[valor.month - 1]} de {valor.year}"
+
+
+def formatar_moeda(valor: Decimal) -> str:
+    """Decimal("1234.5") -> 'R$ 1.234,50'. Um crédito aparece com o sinal de menos na frente."""
+    numero = f"{abs(valor):,.2f}".replace(",", "_").replace(".", ",").replace("_", ".")
+    sinal = "−" if valor < 0 else ""
+    return f"{sinal}R$ {numero}"
 
 
 def formatar_data_hora(valor: datetime) -> str:
@@ -122,6 +130,27 @@ class Proposicao:
 
 
 @dataclass(frozen=True)
+class GastoCategoria:
+    """O total de uma categoria da cota num mês, com o nome do seed (ADR-009, seção 9)."""
+
+    categoria: str
+    lancamentos: int
+    valor: Decimal
+
+
+@dataclass(frozen=True)
+class GastosMes:
+    """Uma linha do resumo_despesas_mes, com as categorias do fato_despesa."""
+
+    mes_ref: date
+    total: Decimal
+    lancamentos: int
+    data_fechamento: date
+    mes_fechado: bool
+    categorias: tuple[GastoCategoria, ...] = ()
+
+
+@dataclass(frozen=True)
 class Parlamentar:
     """Uma linha da dim_parlamentar, com o que o site exibe."""
 
@@ -132,6 +161,7 @@ class Parlamentar:
     url_foto: str | None
     proposicoes: tuple[Proposicao, ...] = ()
     votos: tuple[Voto, ...] = ()
+    gastos: tuple[GastosMes, ...] = ()
 
     def do_mes(self, mes: date, categoria: str, papel: str) -> list[Proposicao]:
         """As proposições do mês, de uma categoria e de um papel de autoria."""
@@ -144,6 +174,10 @@ class Parlamentar:
     def votos_do_mes(self, mes: date) -> list[Voto]:
         """Os votos do parlamentar nas votações nominais do mês."""
         return [v for v in self.votos if v.mes_ref == mes]
+
+    def gastos_do_mes(self, mes: date) -> GastosMes | None:
+        """Os gastos da cota no mês, ou None quando o mês não teve despesas coletadas."""
+        return next((g for g in self.gastos if g.mes_ref == mes), None)
 
 
 @dataclass
@@ -169,6 +203,7 @@ def criar_ambiente() -> Environment:
     )
     ambiente.filters["mes"] = formatar_mes
     ambiente.filters["data_hora"] = formatar_data_hora
+    ambiente.filters["moeda"] = formatar_moeda
     return ambiente
 
 
@@ -200,7 +235,7 @@ def _gravar(ambiente: Environment, template: str, arquivo: Path, **contexto) -> 
 
 
 def carregar_dados(caminho_duckdb: Path) -> DadosSite:
-    """Lê os parlamentares em exercício, em ordem alfabética, com proposições e votos."""
+    """Lê os parlamentares em exercício, em ordem alfabética, com proposições, votos e gastos."""
     consulta_parlamentares = """
         select parlamentar_sk, id_fonte, nome_parlamentar, partido_atual, uf, url_foto
         from dim_parlamentar
@@ -223,15 +258,30 @@ def carregar_dados(caminho_duckdb: Path) -> DadosSite:
         inner join dim_votacao as d using (votacao_sk)
         order by d.data_votacao desc, d.id_fonte desc
     """
+    consulta_gastos = """
+        select parlamentar_sk, mes_ref, despesa_total, qtd_despesas, data_fechamento,
+               mes_fechado
+        from resumo_despesas_mes
+    """
+    consulta_categorias = """
+        select parlamentar_sk, mes_ref, categoria, count(*), sum(valor_liquido)
+        from fato_despesa
+        group by all
+        order by sum(valor_liquido) desc, categoria
+    """
     consulta_meses = """
         select mes_ref from fato_proposicao
         union
         select mes_ref from resumo_votacoes_mes
+        union
+        select mes_ref from resumo_despesas_mes
         order by mes_ref desc
     """
     with duckdb.connect(str(caminho_duckdb), read_only=True) as conexao:
         linhas = conexao.execute(consulta_parlamentares).fetchall()
         linhas_proposicoes = conexao.execute(consulta_proposicoes).fetchall()
+        linhas_gastos = conexao.execute(consulta_gastos).fetchall()
+        linhas_categorias = conexao.execute(consulta_categorias).fetchall()
         linhas_votos = conexao.execute(consulta_votos).fetchall()
         meses = [mes for (mes,) in conexao.execute(consulta_meses).fetchall()]
         resumo = {
@@ -252,9 +302,22 @@ def carregar_dados(caminho_duckdb: Path) -> DadosSite:
     for sk, mes_ref, *campos_votacao, voto in linhas_votos:
         votos[sk].append(Voto(mes_ref, Votacao(*campos_votacao), voto))
 
+    categorias = defaultdict(list)
+    for sk, mes_ref, *campos in linhas_categorias:
+        categorias[sk, mes_ref].append(GastoCategoria(*campos))
+
+    gastos = defaultdict(list)
+    for sk, mes_ref, *campos in linhas_gastos:
+        gastos[sk].append(GastosMes(mes_ref, *campos, categorias=tuple(categorias[sk, mes_ref])))
+
     parlamentares = sorted(
         (
-            Parlamentar(*campos, proposicoes=tuple(proposicoes[sk]), votos=tuple(votos[sk]))
+            Parlamentar(
+                *campos,
+                proposicoes=tuple(proposicoes[sk]),
+                votos=tuple(votos[sk]),
+                gastos=tuple(gastos[sk]),
+            )
             for sk, *campos in linhas
         ),
         key=lambda p: chave_ordenacao(p.nome),

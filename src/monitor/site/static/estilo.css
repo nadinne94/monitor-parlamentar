@@ -174,3 +174,30 @@ h2 {
 .votos li {
     margin: 0.6rem 0;
 }
+
+
+.gastos {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.5rem 0 1rem;
+    font-size: 0.95rem;
+}
+
+.gastos th,
+.gastos td {
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid var(--linha);
+    text-align: left;
+    vertical-align: top;
+}
+
+.gastos th {
+    color: var(--suave);
+    font-weight: 600;
+}
+
+.gastos .numero {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}

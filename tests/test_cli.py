@@ -169,6 +169,15 @@ def test_site_gera_paginas_a_partir_do_banco(tmp_path, monkeypatch):
             "create table resumo_votacoes_mes (mes_ref date, votacoes_plenario bigint,"
             " votacoes_nominais bigint)"
         )
+        conexao.execute(
+            "create table resumo_despesas_mes (parlamentar_sk varchar, mes_ref date,"
+            " despesa_total decimal(14,2), qtd_despesas bigint, data_fechamento date,"
+            " mes_fechado boolean)"
+        )
+        conexao.execute(
+            "create table fato_despesa (parlamentar_sk varchar, mes_ref date,"
+            " categoria varchar, valor_liquido decimal(12,2))"
+        )
     saida = tmp_path / "site"
     monkeypatch.setattr("monitor.cli.CAMINHO_DUCKDB", banco)
     monkeypatch.setattr("monitor.cli.DIR_SAIDA_SITE", saida)
