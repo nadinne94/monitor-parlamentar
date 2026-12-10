@@ -8,6 +8,7 @@ import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date, datetime
+from decimal import Decimal
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -38,6 +39,13 @@ MESES = (
 def formatar_mes(valor: date) -> str:
     """date(2027, 2, 1) -> 'fevereiro de 2027'."""
     return f"{MESES[valor.month - 1]} de {valor.year}"
+
+
+def formatar_moeda(valor: Decimal) -> str:
+    """Decimal("1234.5") -> 'R$ 1.234,50'. Um crédito aparece com o sinal de menos na frente."""
+    numero = f"{abs(valor):,.2f}".replace(",", "_").replace(".", ",").replace("_", ".")
+    sinal = "−" if valor < 0 else ""
+    return f"{sinal}R$ {numero}"
 
 
 def formatar_data_hora(valor: datetime) -> str:
@@ -169,6 +177,7 @@ def criar_ambiente() -> Environment:
     )
     ambiente.filters["mes"] = formatar_mes
     ambiente.filters["data_hora"] = formatar_data_hora
+    ambiente.filters["moeda"] = formatar_moeda
     return ambiente
 
 

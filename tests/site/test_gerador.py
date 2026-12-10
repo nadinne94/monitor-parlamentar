@@ -1,4 +1,5 @@
 from datetime import UTC, date, datetime
+from decimal import Decimal
 
 import duckdb
 import pytest
@@ -14,6 +15,7 @@ from monitor.site.gerador import (
     chave_ordenacao,
     formatar_data_hora,
     formatar_mes,
+    formatar_moeda,
     renderizar,
 )
 
@@ -28,6 +30,19 @@ from monitor.site.gerador import (
 )
 def test_formatar_mes(valor, esperado):
     assert formatar_mes(valor) == esperado
+
+
+@pytest.mark.parametrize(
+    ("valor", "esperado"),
+    [
+        (Decimal("0"), "R$ 0,00"),
+        (Decimal("1234.5"), "R$ 1.234,50"),
+        (Decimal("1836251.49"), "R$ 1.836.251,49"),
+        (Decimal("-10"), "−R$ 10,00"),
+    ],
+)
+def test_formatar_moeda(valor, esperado):
+    assert formatar_moeda(valor) == esperado
 
 
 def test_formatar_data_hora():
