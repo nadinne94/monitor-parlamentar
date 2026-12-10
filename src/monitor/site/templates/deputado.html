@@ -83,9 +83,13 @@
         {% else %}
         <p class="suave">Nenhuma votação no Plenário neste mês.</p>
         {% endif %}
+        <h4>Gastos da cota parlamentar</h4>
         {% set gastos = p.gastos_do_mes(mes) %}
         {% if gastos %}
-        <h4>Gastos da cota parlamentar</h4>
+        {% if not gastos.mes_fechado %}
+        <p class="aviso">Mês em aberto: a Câmara recebe comprovantes deste mês até {{
+            gastos.data_fechamento.strftime("%d/%m/%Y") }}, e os valores ainda podem mudar.</p>
+        {% endif %}
         {% if gastos.lancamentos %}
         {% set plural = "s" if gastos.lancamentos > 1 else "" %}
         <p><strong>{{ gastos.total | moeda }}</strong> em {{ gastos.lancamentos }} lançamento{{ plural }}.</p>
@@ -112,6 +116,8 @@
         {% else %}
         <p class="suave">Nenhum gasto lançado na cota neste mês.</p>
         {% endif %}
+        {% else %}
+        <p class="suave">Gastos da cota não coletados para este mês.</p>
         {% endif %}
     </section>
     {% endfor %}

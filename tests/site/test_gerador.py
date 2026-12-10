@@ -579,3 +579,21 @@ def test_mes_sem_lancamento_diz_que_nao_houve_gasto(tmp_path, dados_com_gastos):
     setembro = trecho_do_mes(html, SETEMBRO, AGOSTO)
     assert "Nenhum gasto lançado na cota neste mês." in setembro
     assert "<table" not in setembro
+
+
+def test_mes_aberto_avisa_ate_quando_os_valores_podem_mudar(tmp_path, dados_com_gastos):
+    renderizar(dados_com_gastos, tmp_path)
+
+    html = (tmp_path / "deputados" / "1.html").read_text(encoding="utf-8")
+    outubro = trecho_do_mes(html, OUTUBRO, SETEMBRO)
+    setembro = trecho_do_mes(html, SETEMBRO, AGOSTO)
+    assert "recebe comprovantes deste mês até 29/01/2027" in outubro
+    assert "recebe comprovantes" not in setembro
+
+
+def test_mes_sem_coleta_de_despesas(tmp_path, dados_com_gastos):
+    renderizar(dados_com_gastos, tmp_path)
+
+    html = (tmp_path / "deputados" / "1.html").read_text(encoding="utf-8")
+    agosto = trecho_do_mes(html, AGOSTO)
+    assert "Gastos da cota não coletados para este mês." in agosto
