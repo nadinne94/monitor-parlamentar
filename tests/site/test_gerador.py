@@ -529,3 +529,53 @@ def test_meses_incluem_os_que_so_tem_despesas(tmp_path):
     dados = carregar_dados(caminho)
 
     assert dados.meses == [OUTUBRO, julho]
+
+
+AGOSTO = date(2026, 8, 1)
+
+
+@pytest.fixture
+def dados_com_gastos():
+    categorias = (
+        GastoCategoria("Divulgação da atividade parlamentar", 2, Decimal("1500.00")),
+        GastoCategoria("Combustíveis e lubrificantes", 1, Decimal("50.00")),
+    )
+    ana = Parlamentar(
+        "1",
+        "Ana",
+        "PT",
+        "MG",
+        None,
+        gastos=(
+            gastos_de(OUTUBRO, "1550.00", 3, fechado=False, categorias=categorias),
+            gastos_de(SETEMBRO, "0", 0),
+        ),
+    )
+    return DadosSite(parlamentares=[ana], meses=[OUTUBRO, SETEMBRO, AGOSTO])
+
+
+def trecho_do_mes(html, mes, proximo=None):
+    inicio = html.index(f'id="mes-{mes.isoformat()[:7]}"')
+    fim = html.index(f'id="mes-{proximo.isoformat()[:7]}"') if proximo else len(html)
+    return html[inicio:fim]
+
+
+def test_pagina_mostra_o_total_e_as_categorias(tmp_path, dados_com_gastos):
+    renderizar(dados_com_gastos, tmp_path)
+
+    html = (tmp_path / "deputados" / "1.html").read_text(encoding="utf-8")
+    outubro = trecho_do_mes(html, OUTUBRO, SETEMBRO)
+    assert "<strong>R$ 1.550,00</strong> em 3 lançamentos" in outubro
+    assert "<td>Divulgação da atividade parlamentar</td>" in outubro
+    assert "R$ 1.500,00" in outubro
+    assert outubro.index("Divulgação") < outubro.index("Combustíveis")
+    assert "portal da Câmara" in outubro
+
+
+def test_mes_sem_lancamento_diz_que_nao_houve_gasto(tmp_path, dados_com_gastos):
+    renderizar(dados_com_gastos, tmp_path)
+
+    html = (tmp_path / "deputados" / "1.html").read_text(encoding="utf-8")
+    setembro = trecho_do_mes(html, SETEMBRO, AGOSTO)
+    assert "Nenhum gasto lançado na cota neste mês." in setembro
+    assert "<table" not in setembro

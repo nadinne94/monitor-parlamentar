@@ -15,7 +15,7 @@
 </section>
 
 <section>
-    <h2>Proposições</h2>
+    <h2>Atividade mês a mês</h2>
     <p class="aviso">Período de testes: os relatórios mensais começam oficialmente em {{ dados.primeiro_mes | mes }}.
     </p>
     {% if dados.meses %}
@@ -83,10 +83,40 @@
         {% else %}
         <p class="suave">Nenhuma votação no Plenário neste mês.</p>
         {% endif %}
+        {% set gastos = p.gastos_do_mes(mes) %}
+        {% if gastos %}
+        <h4>Gastos da cota parlamentar</h4>
+        {% if gastos.lancamentos %}
+        {% set plural = "s" if gastos.lancamentos > 1 else "" %}
+        <p><strong>{{ gastos.total | moeda }}</strong> em {{ gastos.lancamentos }} lançamento{{ plural }}.</p>
+        <table class="gastos">
+            <thead>
+                <tr>
+                    <th scope="col">Categoria</th>
+                    <th scope="col" class="numero">Lançamentos</th>
+                    <th scope="col" class="numero">Valor</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in gastos.categorias %}
+                <tr>
+                    <td>{{ c.categoria }}</td>
+                    <td class="numero">{{ c.lancamentos }}</td>
+                    <td class="numero">{{ c.valor | moeda }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p class="suave">Os comprovantes oficiais estão no <a
+                href="https://www.camara.leg.br/deputados/{{ p.id_fonte }}">portal da Câmara</a>.</p>
+        {% else %}
+        <p class="suave">Nenhum gasto lançado na cota neste mês.</p>
+        {% endif %}
+        {% endif %}
     </section>
     {% endfor %}
     {% else %}
-    <p>Nenhuma proposição coletada ainda.</p>
+    <p>Nenhum dado coletado ainda.</p>
     {% endif %}
 </section>
 {% endblock %}
