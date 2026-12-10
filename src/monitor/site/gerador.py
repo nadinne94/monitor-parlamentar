@@ -235,7 +235,7 @@ def _gravar(ambiente: Environment, template: str, arquivo: Path, **contexto) -> 
 
 
 def carregar_dados(caminho_duckdb: Path) -> DadosSite:
-    """Lê os parlamentares em exercício, em ordem alfabética, com proposições e votos."""
+    """Lê os parlamentares em exercício, em ordem alfabética, com proposições, votos e gastos."""
     consulta_parlamentares = """
         select parlamentar_sk, id_fonte, nome_parlamentar, partido_atual, uf, url_foto
         from dim_parlamentar
@@ -258,15 +258,30 @@ def carregar_dados(caminho_duckdb: Path) -> DadosSite:
         inner join dim_votacao as d using (votacao_sk)
         order by d.data_votacao desc, d.id_fonte desc
     """
+    consulta_gastos = """
+        select parlamentar_sk, mes_ref, despesa_total, qtd_despesas, data_fechamento,
+               mes_fechado
+        from resumo_despesas_mes
+    """
+    consulta_categorias = """
+        select parlamentar_sk, mes_ref, categoria, count(*), sum(valor_liquido)
+        from fato_despesa
+        group by all
+        order by sum(valor_liquido) desc, categoria
+    """
     consulta_meses = """
         select mes_ref from fato_proposicao
         union
         select mes_ref from resumo_votacoes_mes
+        union
+        select mes_ref from resumo_despesas_mes
         order by mes_ref desc
     """
     with duckdb.connect(str(caminho_duckdb), read_only=True) as conexao:
         linhas = conexao.execute(consulta_parlamentares).fetchall()
         linhas_proposicoes = conexao.execute(consulta_proposicoes).fetchall()
+        linhas_gastos = conexao.execute(consulta_gastos).fetchall()
+        linhas_categorias = conexao.execute(consulta_categorias).fetchall()
         linhas_votos = conexao.execute(consulta_votos).fetchall()
         meses = [mes for (mes,) in conexao.execute(consulta_meses).fetchall()]
         resumo = {
@@ -287,9 +302,22 @@ def carregar_dados(caminho_duckdb: Path) -> DadosSite:
     for sk, mes_ref, *campos_votacao, voto in linhas_votos:
         votos[sk].append(Voto(mes_ref, Votacao(*campos_votacao), voto))
 
+    categorias = defaultdict(list)
+    for sk, mes_ref, *campos in linhas_categorias:
+        categorias[sk, mes_ref].append(GastoCategoria(*campos))
+
+    gastos = defaultdict(list)
+    for sk, mes_ref, *campos in linhas_gastos:
+        gastos[sk].append(GastosMes(mes_ref, *campos, categorias=tuple(categorias[sk, mes_ref])))
+
     parlamentares = sorted(
         (
-            Parlamentar(*campos, proposicoes=tuple(proposicoes[sk]), votos=tuple(votos[sk]))
+            Parlamentar(
+                *campos,
+                proposicoes=tuple(proposicoes[sk]),
+                votos=tuple(votos[sk]),
+                gastos=tuple(gastos[sk]),
+            )
             for sk, *campos in linhas
         ),
         key=lambda p: chave_ordenacao(p.nome),
