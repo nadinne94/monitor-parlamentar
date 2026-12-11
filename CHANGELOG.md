@@ -3,6 +3,24 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 As versões seguem o [roadmap](docs/roadmap.md).
 
+## [0.4.0] - Incremento 4: despesas da cota parlamentar
+
+### Adicionado
+- Spike S6 e ADR-009: a fonte das despesas (consulta por deputado), a competência, o mês fechado 90 dias depois do fim do mês, o sinal do valor por categoria e a proteção de CPF. A segunda coleta do spike confirmou o critério de 90 dias.
+- Modelo Pydantic da despesa: CPF de fornecedor pessoa física mascarado (`***.456.789-**`), sem nome e sem link de comprovante. As cassetes de teste passam pela mesma proteção.
+- Ingestão mensal das despesas da cota, com janela própria de 5 meses de reprocessamento; com `--mes`, só o mês pedido.
+- dbt: seed `mapa_categorias_despesa`, com o nome exibido e o sinal de cada categoria, e testes das premissas da fonte (categoria mapeada, sinal publicado pela API, valor negativo só em categoria permitida e glosa nunca negativa).
+- dbt: `fato_despesa` e `resumo_despesas_mes` no contrato canônico (versão 1.3.0), com testes de nenhum CPF sem máscara e de total do resumo igual ao do fato.
+- Site: bloco "Gastos da cota parlamentar" em cada mês da página do deputado, com o total, os lançamentos e o valor por categoria, o aviso de mês em aberto e o link para o portal da Câmara.
+
+### Corrigido
+- Despesas com glosa nula na API (complementação do auxílio-moradia) são aceitas; no fato, a glosa nula vale zero.
+- Votação com mais de uma proposição afetada, como a urgência de um projeto: fica o projeto, e não o requerimento votado.
+
+### Alterado
+- Sete tipos de proposição novos classificados no seed (`SLD`, `RRL`, `REL`, `SOR`, `PFC`, `CAE` e `RAT`).
+- A seção mensal da página do deputado passou a se chamar "Atividade mês a mês", e a navegação inclui os meses de despesa.
+
 ## [0.3.0] - Incremento 3: votos nominais
 
 ### Adicionado

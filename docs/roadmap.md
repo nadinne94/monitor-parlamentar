@@ -144,6 +144,18 @@ Cada spike tem duração máxima de 1 dia e termina com uma nota em `docs/spikes
 ---
 
 ### Incremento 4: Despesas da cota parlamentar · `v0.4.0`
+
+**Status:** concluído em 11/12/2026 (`v0.4.0`).
+
+**Desvios em relação ao plano:**
+- O teste `valor_liquido >= 0` não serviria: a API publica o líquido com o sinal invertido em quase todas as categorias, e as passagens SIGEPA têm créditos. O seed `mapa_categorias_despesa` corrige o sinal por categoria, e o teste passou a ser "negativo só em categoria permitida" (ADR-009).
+- As despesas têm janela própria de 5 meses de reprocessamento, e não os 3 das outras métricas, para que o mês mais antigo apareça fechado no site (ADR-009).
+- No lugar da coluna `despesa_total` num resumo geral, entrou a tabela `resumo_despesas_mes`, com o total, a data de fechamento e o mês fechado. O contrato foi para a versão 1.3.0.
+- A primeira coleta real revelou glosas nulas, todas da complementação do auxílio-moradia. O auxílio ficou positivo, como a API publica, e não negativo, como o arquivo anual (ADR-009).
+- O primeiro deploy com as despesas parou num caso do Incremento 3: uma urgência com duas proposições afetadas. A correção entrou antes de seguir, junto com sete tipos de proposição novos (ADR-008 e ADR-007).
+- O passo de dbt foi dividido em dois: premissas da fonte primeiro, contrato depois.
+- Concluído cerca de um mês antes do alvo.
+
 **Resolvido:** despesas da cota definidas no ADR-009, a partir do spike S6
 
 **Estimativa:** 2 semanas · **Alvo:** meados de janeiro/2027
