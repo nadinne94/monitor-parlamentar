@@ -141,3 +141,7 @@ Cada premissa tirada dos dados reais tem um teste que para o build no dia em que
   - o `url_documento` voltou à staging, porque é coluna do `fato_despesa` no ADR-003; ele já chega nulo para pessoa física, e o site não o exibe (seção 9);
   - a data da coleta que decide o mês fechado é tirada no fuso de Brasília, e a regra é estrita: uma coleta no próprio dia do fechamento ainda conta o mês como aberto;
   - o resumo tem uma linha por parlamentar em exercício e competência presente nos dados coletados, com total 0 quando não há lançamentos.
+
+## Atualização (dezembro de 2026)
+
+- **As passagens aéreas RPA também têm créditos** (`permite_negativo = true` no seed). A coleta de 16/12/2026 trouxe o primeiro: um lançamento de novembro com documento e líquido de −R$ 1.911,81, número `Comp-…` e a companhia aérea como fornecedor, provavelmente a compensação de um bilhete reembolsado. O teste da seção 8 parou o build, como previsto. A afirmação do contexto de que só as passagens SIGEPA têm créditos vale apenas para os dados do spike S6.
