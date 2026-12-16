@@ -36,7 +36,7 @@ Cada spike tem duração máxima de 1 dia e termina com uma nota em `docs/spikes
 
 | Spike | Pergunta a responder | Antes de |
 |---|---|---|
-| **S1: Presença na API** | Qual endpoint da API da Câmara representa melhor a presença em sessões deliberativas do plenário? Como aparecem ausências justificadas? | Incremento 5 (mas fazer cedo, durante o Incremento 1) |
+| **S1: Presença na API** | Qual endpoint da API da Câmara representa melhor a presença em sessões deliberativas do plenário? Como aparecem ausências justificadas? | Concluído em 16/12/2026 (ver docs/spikes/s1-presenca.md) |
 | **S2: Persistência no Hugging Face** | É possível ler e gravar Parquet num dataset do Hugging Face a partir do GitHub Actions, com token em Secrets? Há limites que afetem o projeto? | Concluído em 05/11/2026 (ver docs/spikes/s2-persistencia.md) |
 | **S3: API de proposições da Câmara** | Como a API de proposições representa tipos e autoria | Concluído em 07/11/2026 (ver docs/spikes/s3-api-proposicoes.md) |
 | **S4: Câmara municipal** | A câmara da cidade usa SAPL? Há API ou exportação em formato aberto? O que a prefeitura oferece? | Investigado informalmente em 11/2026: a câmara e a prefeitura da cidade não publicam dados abertos |
