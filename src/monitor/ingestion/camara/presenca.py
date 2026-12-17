@@ -4,11 +4,25 @@ Grava os eventos do Plenário como a API os entrega, de todos os tipos e situaç
 contam (deliberativas e encerradas) é decidido no dbt, onde ficam os testes das premissas.
 """
 
-from monitor.ingestion.camara.modelos import EventoApi
+from monitor.ingestion.camara.modelos import DeputadoApi, EventoApi
 from monitor.ingestion.camara.votacoes import ID_PLENARIO
 from monitor.ingestion.core.cliente import ClienteApi
 from monitor.ingestion.core.erros import IngestaoError
 from monitor.periodos import limites_do_mes
+
+TIPO_DELIBERATIVA = "Sessão Deliberativa"
+
+
+def buscar_presentes(cliente: ClienteApi, sessoes: list[EventoApi]) -> dict[int, list[DeputadoApi]]:
+    """Os presentes de cada sessão deliberativa. As outras não têm registro de presença."""
+    return {
+        sessao.id: [
+            DeputadoApi.model_validate(item)
+            for item in cliente.get_json(f"/eventos/{sessao.id}/deputados")["dados"]
+        ]
+        for sessao in sessoes
+        if sessao.descricao_tipo == TIPO_DELIBERATIVA
+    }
 
 
 def buscar_sessoes(cliente: ClienteApi, mes: str) -> list[EventoApi]:

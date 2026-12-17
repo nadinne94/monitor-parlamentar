@@ -2,7 +2,8 @@ import httpx
 import pytest
 
 from monitor.ingestion.camara.deputados import URL_API_CAMARA
-from monitor.ingestion.camara.presenca import buscar_sessoes
+from monitor.ingestion.camara.modelos import EventoApi
+from monitor.ingestion.camara.presenca import buscar_presentes, buscar_sessoes
 from monitor.ingestion.core.cliente import ClienteApi
 from monitor.ingestion.core.erros import IngestaoError
 
@@ -60,3 +61,25 @@ def test_evento_de_fora_do_mes_e_erro():
 
     with cliente_falso({"/eventos": dados}) as cliente, pytest.raises(IngestaoError, match="2"):
         buscar_sessoes(cliente, "2026-10")
+
+
+def test_busca_presentes_so_das_sessoes_deliberativas():
+    recebidas = []
+    sessoes = [
+        EventoApi.model_validate(evento(1)),
+        EventoApi.model_validate(evento(2, tipo="Sessão Não Deliberativa Solene")),
+    ]
+    rotas = {"/eventos/1/deputados": [presente(10), presente(20, uf="SP")]}
+
+    with cliente_falso(rotas, recebidas) as cliente:
+        presentes = buscar_presentes(cliente, sessoes)
+
+    assert [r.url.path for r in recebidas] == ["/api/v2/eventos/1/deputados"]
+    assert {id_: [d.id for d in deps] for id_, deps in presentes.items()} == {1: [10, 20]}
+
+
+def test_sessao_deliberativa_sem_presentes_fica_com_lista_vazia():
+    sessoes = [EventoApi.model_validate(evento(1, situacao="Cancelada"))]
+
+    with cliente_falso({"/eventos/1/deputados": []}) as cliente:
+        assert buscar_presentes(cliente, sessoes) == {1: []}
