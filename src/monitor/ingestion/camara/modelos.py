@@ -75,6 +75,19 @@ class VotacaoApi(BaseModel):
     uri_evento: str | None = Field(default=None, alias="uriEvento")
 
 
+class EventoApi(BaseModel):
+    """Um item da lista `GET /eventos` (ver docs/spikes/s1-presenca.md e ADR-010)."""
+
+    model_config = ConfigDict(extra="ignore", frozen=True, str_strip_whitespace=True)
+
+    id: int = Field(gt=0)
+    data_hora_inicio: datetime = Field(alias="dataHoraInicio")
+    data_hora_fim: datetime | None = Field(default=None, alias="dataHoraFim")
+    situacao: str = Field(min_length=1)
+    descricao_tipo: str = Field(alias="descricaoTipo", min_length=1)
+    descricao: str = ""
+
+
 class DeputadoDoVotoApi(BaseModel):
     """O deputado que aparece em cada voto."""
 
