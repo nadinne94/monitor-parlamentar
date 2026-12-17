@@ -145,3 +145,5 @@ Cada premissa tirada dos dados reais tem um teste que para o build no dia em que
 ## Atualização (dezembro de 2026)
 
 - **As passagens aéreas RPA também têm créditos** (`permite_negativo = true` no seed). A coleta de 16/12/2026 trouxe o primeiro: um lançamento de novembro com documento e líquido de −R$ 1.911,81, número `Comp-…` e a companhia aérea como fornecedor, provavelmente a compensação de um bilhete reembolsado. O teste da seção 8 parou o build, como previsto. A afirmação do contexto de que só as passagens SIGEPA têm créditos vale apenas para os dados do spike S6.
+
+- **As passagens aéreas de missão oficial são uma categoria nova** (`PASSAGEM AÉREA - MISSÃO OFICIAL`), com `sinal = 1` no seed. A primeira, uma despesa de outubro coletada em 17/12/2026, veio com `codDocumento` nulo, e a ingestão passou a aceitá-lo. A `despesa_sk` continua única: os demais campos da chave distinguem o lançamento. O deploy parou na validação, como previsto.
