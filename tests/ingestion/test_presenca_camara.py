@@ -1,9 +1,18 @@
+from datetime import datetime
+
+import duckdb
 import httpx
 import pytest
 
 from monitor.ingestion.camara.deputados import URL_API_CAMARA
-from monitor.ingestion.camara.modelos import EventoApi
-from monitor.ingestion.camara.presenca import buscar_presentes, buscar_sessoes
+from monitor.ingestion.camara.modelos import DeputadoApi, EventoApi
+from monitor.ingestion.camara.presenca import (
+    buscar_presentes,
+    buscar_sessoes,
+    gravar_presentes,
+    gravar_sessoes,
+    ingerir_presenca,
+)
 from monitor.ingestion.core.cliente import ClienteApi
 from monitor.ingestion.core.erros import IngestaoError
 
@@ -83,3 +92,56 @@ def test_sessao_deliberativa_sem_presentes_fica_com_lista_vazia():
 
     with cliente_falso({"/eventos/1/deputados": []}) as cliente:
         assert buscar_presentes(cliente, sessoes) == {1: []}
+
+
+def test_gravar_sessoes_guarda_todos_os_eventos(tmp_path):
+    sessoes = [
+        EventoApi.model_validate(evento(1)),
+        EventoApi.model_validate(evento(2, tipo="Sessão Não Deliberativa Solene")),
+    ]
+
+    arquivo = gravar_sessoes(sessoes, tmp_path / "sessoes_2026-10.parquet")
+
+    linhas = duckdb.sql(
+        f"select id, data_hora_inicio, descricao_tipo, situacao from '{arquivo}' order by id"
+    ).fetchall()
+    assert linhas == [
+        (1, datetime(2026, 10, 13, 15, 0), "Sessão Deliberativa", "Encerrada"),
+        (2, datetime(2026, 10, 13, 15, 0), "Sessão Não Deliberativa Solene", "Encerrada"),
+    ]
+
+
+def test_gravar_presentes_uma_linha_por_sessao_e_deputado(tmp_path):
+    presentes = {
+        1: [DeputadoApi.model_validate(presente(10)), DeputadoApi.model_validate(presente(20))],
+        2: [DeputadoApi.model_validate(presente(10))],
+    }
+
+    arquivo = gravar_presentes(presentes, tmp_path / "presentes_2026-10.parquet")
+
+    linhas = duckdb.sql(
+        f"select id_sessao, id_deputado, sigla_uf from '{arquivo}' order by all"
+    ).fetchall()
+    assert linhas == [(1, 10, "MG"), (1, 20, "MG"), (2, 10, "MG")]
+
+
+def test_mes_sem_sessoes_grava_arquivos_vazios(tmp_path):
+    with cliente_falso({"/eventos": []}) as cliente:
+        arquivos = ingerir_presenca(cliente, "2026-01", tmp_path)
+
+    assert [a.name for a in arquivos] == ["sessoes_2026-01.parquet", "presentes_2026-01.parquet"]
+    assert all(duckdb.sql(f"select count(*) from '{a}'").fetchall() == [(0,)] for a in arquivos)
+
+
+def test_ingerir_presenca_grava_sessoes_e_presentes(tmp_path):
+    rotas = {
+        "/eventos": [evento(1), evento(2, tipo="Sessão Não Deliberativa Solene")],
+        "/eventos/1/deputados": [presente(10)],
+    }
+
+    with cliente_falso(rotas) as cliente:
+        arquivos = ingerir_presenca(cliente, "2026-10", tmp_path)
+
+    sessoes, presentes = arquivos
+    assert duckdb.sql(f"select count(*) from '{sessoes}'").fetchall() == [(2,)]
+    assert duckdb.sql(f"select id_sessao, id_deputado from '{presentes}'").fetchall() == [(1, 10)]
