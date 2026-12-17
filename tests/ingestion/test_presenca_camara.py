@@ -145,3 +145,14 @@ def test_ingerir_presenca_grava_sessoes_e_presentes(tmp_path):
     sessoes, presentes = arquivos
     assert duckdb.sql(f"select count(*) from '{sessoes}'").fetchall() == [(2,)]
     assert duckdb.sql(f"select id_sessao, id_deputado from '{presentes}'").fetchall() == [(1, 10)]
+
+
+@pytest.mark.vcr
+def test_api_real_sessoes_e_presentes_de_um_dia_com_duas_deliberativas():
+    """02/09/2026: duas sessões deliberativas no mesmo dia (ver docs/spikes/s1-presenca.md)."""
+    with ClienteApi(URL_API_CAMARA) as cliente:
+        sessoes = [s for s in buscar_sessoes(cliente, "2026-09") if s.data_hora_inicio.day == 2]
+        presentes = buscar_presentes(cliente, sessoes)
+
+    assert [s.id for s in sessoes] == [82955, 82956]
+    assert {id_: len(deps) for id_, deps in presentes.items()} == {82955: 488, 82956: 508}
