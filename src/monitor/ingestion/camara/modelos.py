@@ -109,7 +109,8 @@ class DespesaApi(BaseModel):
     ano: int = Field(ge=2000)
     mes: int = Field(ge=1, le=12)
     tipo_despesa: str = Field(alias="tipoDespesa", min_length=1)
-    cod_documento: str = Field(alias="codDocumento")
+    # Nulo em passagens de missão oficial (ADR-009, atualização de dezembro de 2026).
+    cod_documento: str | None = Field(default=None, alias="codDocumento")
     tipo_documento: str | None = Field(default=None, alias="tipoDocumento")
     data_documento: datetime | None = Field(default=None, alias="dataDocumento")
     num_documento: str | None = Field(default=None, alias="numDocumento")

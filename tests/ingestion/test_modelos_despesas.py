@@ -118,3 +118,29 @@ def test_aceita_glosa_nula(item_despesa):
     despesa = DespesaApi.model_validate(item_despesa)
 
     assert despesa.valor_glosa is None
+
+
+def test_passagem_de_missao_oficial_sem_cod_documento(item_despesa):
+    """Um item real de outubro de 2026, que parou o deploy de 17/12/2026 (ADR-009)."""
+    item_despesa.update(
+        {
+            "tipoDespesa": "PASSAGEM AÉREA - MISSÃO OFICIAL",
+            "codDocumento": None,
+            "tipoDocumento": "Recibos/Outros",
+            "numDocumento": "2026/1509545",
+            "valorDocumento": 7509.28,
+            "urlDocumento": None,
+            "nomeFornecedor": "",
+            "cnpjCpfFornecedor": "00530352000159",
+            "valorLiquido": 7509.28,
+            "valorGlosa": None,
+            "codLote": None,
+            "parcela": None,
+        }
+    )
+
+    despesa = DespesaApi.model_validate(item_despesa)
+
+    assert despesa.cod_documento is None
+    assert despesa.valor_liquido == Decimal("7509.28")
+    assert despesa.valor_glosa is None
