@@ -179,7 +179,7 @@ Cada spike tem duração máxima de 1 dia e termina com uma nota em `docs/spikes
 
 **Por que por último:** é a métrica com maior risco de interpretação (ausências justificadas, tipos de sessão). O spike S1 resolve a dúvida técnica cedo; a implementação vem quando o restante já está estável.
 
-**Antes de começar:** ADR-010 definindo o que conta como sessão, como presença e como ausência justificada.
+**Resolvido:** presença definida no ADR-010, a partir do spike S1.
 
 **Escopo**
 - Ingestão de presença conforme definido no ADR-010.
