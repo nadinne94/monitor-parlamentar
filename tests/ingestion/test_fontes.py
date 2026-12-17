@@ -18,6 +18,10 @@ def test_camara_api_esta_registrada():
 def test_camara_api_ingere_deputados_e_os_meses_pedidos(tmp_path, monkeypatch):
     chamadas = []
 
+    def presenca_falso(cliente, mes: str, pasta: Path) -> list[Path]:
+        chamadas.append(("presenca", mes))
+        return [pasta / f"{tabela}_{mes}.parquet" for tabela in ("sessoes", "presentes")]
+
     def deputados_falso(uf: str, destino: Path) -> Path:
         chamadas.append(("deputados", uf))
         return destino
@@ -37,6 +41,7 @@ def test_camara_api_ingere_deputados_e_os_meses_pedidos(tmp_path, monkeypatch):
     monkeypatch.setattr("monitor.ingestion.fontes.ingerir_deputados", deputados_falso)
     monkeypatch.setattr("monitor.ingestion.fontes.ingerir_proposicoes", proposicoes_falso)
     monkeypatch.setattr("monitor.ingestion.fontes.ingerir_votacoes", votacoes_falso)
+    monkeypatch.setattr("monitor.ingestion.fontes.ingerir_presenca", presenca_falso)
     monkeypatch.setattr("monitor.ingestion.fontes.ingerir_despesas", despesas_falso)
     meses = ["2026-09", "2026-10"]
 
@@ -46,8 +51,10 @@ def test_camara_api_ingere_deputados_e_os_meses_pedidos(tmp_path, monkeypatch):
         ("deputados", "MG"),
         ("proposicoes", "MG", "2026-09"),
         ("votacoes", "2026-09"),
+        ("presenca", "2026-09"),
         ("proposicoes", "MG", "2026-10"),
         ("votacoes", "2026-10"),
+        ("presenca", "2026-10"),
         ("despesas", "MG", "2026-06"),
         ("despesas", "MG", "2026-07"),
         ("despesas", "MG", "2026-08"),
@@ -75,11 +82,15 @@ def test_tabelas_da_fonte_inclui_as_mensais_de_cada_mes():
         "votacoes_2026-09",
         "votos_2026-09",
         "afetadas_2026-09",
+        "sessoes_2026-09",
+        "presentes_2026-09",
         "proposicoes_2026-10",
         "autores_2026-10",
         "votacoes_2026-10",
         "votos_2026-10",
         "afetadas_2026-10",
+        "sessoes_2026-10",
+        "presentes_2026-10",
         "despesas_2026-06",
         "despesas_2026-07",
         "despesas_2026-08",

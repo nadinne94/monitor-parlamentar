@@ -6,6 +6,7 @@ from typing import Any
 
 from monitor.ingestion.camara.deputados import URL_API_CAMARA, ingerir_deputados
 from monitor.ingestion.camara.despesas import ingerir_despesas
+from monitor.ingestion.camara.presenca import ingerir_presenca
 from monitor.ingestion.camara.proposicoes import ingerir_proposicoes
 from monitor.ingestion.camara.votacoes import ingerir_votacoes
 from monitor.ingestion.core.cliente import ClienteApi
@@ -27,6 +28,7 @@ def ingerir_camara_api(
         for mes in meses:
             arquivos.extend(ingerir_proposicoes(cliente, uf, mes, pasta))
             arquivos.extend(ingerir_votacoes(cliente, mes, pasta))
+            arquivos.extend(ingerir_presenca(cliente, mes, pasta))
         for mes in janela_de_despesas(meses):
             arquivos.extend(ingerir_despesas(cliente, uf, mes, pasta))
     return arquivos
@@ -38,7 +40,15 @@ INGESTORES: dict[str, Ingestor] = {"camara_api": ingerir_camara_api}
 # As fixas têm um arquivo só; as mensais, um arquivo por mês (ex.: proposicoes_2026-10).
 TABELAS_FIXAS: dict[str, list[str]] = {"camara_api": ["deputados"]}
 TABELAS_MENSAIS: dict[str, list[str]] = {
-    "camara_api": ["proposicoes", "autores", "votacoes", "votos", "afetadas"]
+    "camara_api": [
+        "proposicoes",
+        "autores",
+        "votacoes",
+        "votos",
+        "afetadas",
+        "sessoes",
+        "presentes",
+    ]
 }
 # Tabelas mensais com a janela própria das despesas (ADR-009, seção 2).
 TABELAS_DE_DESPESA: dict[str, list[str]] = {"camara_api": ["despesas"]}
