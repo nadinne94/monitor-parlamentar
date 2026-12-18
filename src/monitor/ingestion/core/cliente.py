@@ -15,12 +15,10 @@ USER_AGENT = "monitor-parlamentar (+https://github.com/nadinne94/monitor-parlame
 
 
 def eh_falha_temporaria(erro: BaseException) -> bool:
-    """Falhas que valem uma nova tentativa: 429 e erros 5xx."""
+    """Falhas que valem uma nova tentativa: rede, tempo esgotado, 429 e erros 5xx."""
     if isinstance(erro, httpx.HTTPStatusError):
         status = erro.response.status_code
         return status == 429 or status >= 500
-    """Falhas que valem uma nova tentativa: rede, tempo esgotado, 429 e erros 5xx."""
-    ...
     return isinstance(erro, httpx.TransportError)
 
 
