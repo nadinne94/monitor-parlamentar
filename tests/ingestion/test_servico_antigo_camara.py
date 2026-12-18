@@ -1,14 +1,44 @@
+from datetime import date, datetime
+
 import duckdb
 import httpx
 
 from monitor.ingestion.camara.servico_antigo import (
     URL_SERVICO_ANTIGO,
+    buscar_frequencias_do_dia,
     buscar_matriculas,
+    ingerir_frequencias,
     ingerir_matriculas,
 )
 from monitor.ingestion.core.cliente import ClienteApi
 
 DIA_VAZIO = '<?xml version="1.0" encoding="utf-8"?><dia />'
+
+
+def parlamentar(matricula, dia="Presença", justificativa="", sessoes=("Presença",)):
+    """Um <parlamentar> no formato de ListarPresencasDia, com uma <sessaoDia> por frequência."""
+    sessoes_xml = "".join(
+        f"<sessaoDia><inicio>13/10/2026 1{i}:00:00</inicio>"
+        f"<descricao>EXTRAORDINÁRIA Nº {i} - 13/10/2026</descricao>"
+        f"<frequencia>{frequencia}</frequencia></sessaoDia>"
+        for i, frequencia in enumerate(sessoes)
+    )
+    return (
+        f"<parlamentar><carteiraParlamentar>{matricula}</carteiraParlamentar>"
+        f"<nomeParlamentar>Dep {matricula}-PT/MG</nomeParlamentar>"
+        f"<siglaPartido>PT   </siglaPartido><siglaUF>MG</siglaUF>"
+        f"<descricaoFrequenciaDia>{dia}</descricaoFrequenciaDia>"
+        f"<justificativa>{justificativa}</justificativa><presencaExterna>0</presencaExterna>"
+        f"<sessoesDia>{sessoes_xml}</sessoesDia></parlamentar>"
+    )
+
+
+def xml_do_dia(*parlamentares):
+    return (
+        '<?xml version="1.0" encoding="utf-8"?><dia><data>13/10/2026 08:30:00</data>'
+        f"<qtdeSessoesDia>1</qtdeSessoesDia><parlamentares>{''.join(parlamentares)}"
+        "</parlamentares></dia>"
+    )
 
 
 def legado_falso(xml_por_data, recebidas=None):
@@ -57,3 +87,71 @@ def test_ingerir_matriculas_grava_todos_os_deputados(tmp_path):
         (213, 73808),
         (221, 74646),
     ]
+
+
+def test_buscar_frequencias_do_dia_pede_a_data_e_a_uf():
+    recebidas = []
+
+    with legado_falso({"13/10/2026": xml_do_dia(parlamentar(221))}, recebidas) as cliente:
+        frequencias = buscar_frequencias_do_dia(cliente, date(2026, 10, 13), "MG")
+
+    assert recebidas[0].url.params["data"] == "13/10/2026"
+    assert recebidas[0].url.params["siglaUF"] == "MG"
+    assert [(f.matricula, f.frequencia_dia) for f in frequencias] == [(221, "Presença")]
+
+
+def test_dia_ainda_nao_publicado_vem_vazio():
+    with legado_falso({}) as cliente:
+        assert buscar_frequencias_do_dia(cliente, date(2026, 10, 13), "MG") == []
+
+
+def test_gravar_frequencias_uma_linha_por_dia_deputado_e_sessao(tmp_path):
+    xml = xml_do_dia(
+        parlamentar(221, sessoes=("Presença", "Ausência")),
+        parlamentar(
+            222,
+            dia="Ausência justificada",
+            justificativa="Missão Autorizada",
+            sessoes=("Ausência",),
+        ),
+    )
+
+    with legado_falso({"13/10/2026": xml}) as cliente:
+        arquivo = ingerir_frequencias(cliente, [date(2026, 10, 13)], "MG", "2026-10", tmp_path)
+
+    linhas = duckdb.sql(
+        f"select data, matricula, frequencia_dia, justificativa, inicio_sessao, frequencia_sessao "
+        f"from '{arquivo}' order by matricula, inicio_sessao"
+    ).fetchall()
+    assert linhas == [
+        (date(2026, 10, 13), 221, "Presença", None, datetime(2026, 10, 13, 10), "Presença"),
+        (date(2026, 10, 13), 221, "Presença", None, datetime(2026, 10, 13, 11), "Ausência"),
+        (
+            date(2026, 10, 13),
+            222,
+            "Ausência justificada",
+            "Missão Autorizada",
+            datetime(2026, 10, 13, 10),
+            "Ausência",
+        ),
+    ]
+
+
+def test_dia_nao_publicado_fica_de_fora_com_aviso(tmp_path, caplog):
+    dias = [date(2026, 10, 13), date(2026, 10, 14)]
+
+    with legado_falso({"13/10/2026": xml_do_dia(parlamentar(221))}) as cliente:
+        arquivo = ingerir_frequencias(cliente, dias, "MG", "2026-10", tmp_path)
+
+    assert duckdb.sql(f"select distinct data from '{arquivo}'").fetchall() == [
+        (date(2026, 10, 13),)
+    ]
+    assert "2026-10-14" in caplog.text
+
+
+def test_mes_sem_dias_grava_arquivo_vazio(tmp_path):
+    with legado_falso({}) as cliente:
+        arquivo = ingerir_frequencias(cliente, [], "MG", "2026-01", tmp_path)
+
+    assert arquivo.name == "frequencias_2026-01.parquet"
+    assert duckdb.sql(f"select count(*) from '{arquivo}'").fetchall() == [(0,)]
