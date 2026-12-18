@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 
 import duckdb
 import httpx
@@ -9,12 +9,14 @@ from monitor.ingestion.camara.modelos import DeputadoApi, EventoApi
 from monitor.ingestion.camara.presenca import (
     buscar_presentes,
     buscar_sessoes,
+    dias_a_consultar,
     gravar_presentes,
     gravar_sessoes,
     ingerir_presenca,
 )
 from monitor.ingestion.core.cliente import ClienteApi
 from monitor.ingestion.core.erros import IngestaoError
+from tests.ingestion.test_servico_antigo_camara import legado_falso, parlamentar, xml_do_dia
 
 
 def evento(id_, inicio="2026-10-13T15:00", tipo="Sessão Deliberativa", situacao="Encerrada"):
@@ -125,26 +127,51 @@ def test_gravar_presentes_uma_linha_por_sessao_e_deputado(tmp_path):
     assert linhas == [(1, 10, "MG"), (1, 20, "MG"), (2, 10, "MG")]
 
 
-def test_mes_sem_sessoes_grava_arquivos_vazios(tmp_path):
-    with cliente_falso({"/eventos": []}) as cliente:
-        arquivos = ingerir_presenca(cliente, "2026-01", tmp_path)
+def test_dias_a_consultar_so_com_deliberativa_encerrada():
+    sessoes = [
+        EventoApi.model_validate(evento(1, inicio="2026-12-15T11:49")),
+        EventoApi.model_validate(evento(2, inicio="2026-12-15T18:00")),
+        EventoApi.model_validate(
+            evento(3, inicio="2026-12-09T15:04", situacao="Encerrada (Final)")
+        ),
+        EventoApi.model_validate(evento(4, inicio="2026-12-16T12:36", situacao="Em Andamento")),
+        EventoApi.model_validate(evento(5, inicio="2026-12-17T16:00", situacao="Convocada")),
+        EventoApi.model_validate(
+            evento(6, inicio="2026-12-18T10:00", tipo="Sessão Não Deliberativa Solene")
+        ),
+    ]
 
-    assert [a.name for a in arquivos] == ["sessoes_2026-01.parquet", "presentes_2026-01.parquet"]
+    assert dias_a_consultar(sessoes) == [date(2026, 12, 9), date(2026, 12, 15)]
+
+
+def test_mes_sem_sessoes_grava_arquivos_vazios(tmp_path):
+    with cliente_falso({"/eventos": []}) as cliente, legado_falso({}) as legado:
+        arquivos = ingerir_presenca(cliente, legado, "MG", "2026-01", tmp_path)
+
+    assert [a.name for a in arquivos] == [
+        "sessoes_2026-01.parquet",
+        "presentes_2026-01.parquet",
+        "frequencias_2026-01.parquet",
+    ]
     assert all(duckdb.sql(f"select count(*) from '{a}'").fetchall() == [(0,)] for a in arquivos)
 
 
-def test_ingerir_presenca_grava_sessoes_e_presentes(tmp_path):
+def test_ingerir_presenca_grava_sessoes_presentes_e_frequencias(tmp_path):
     rotas = {
         "/eventos": [evento(1), evento(2, tipo="Sessão Não Deliberativa Solene")],
         "/eventos/1/deputados": [presente(10)],
     }
+    xml = {"13/10/2026": xml_do_dia(parlamentar(221))}
 
-    with cliente_falso(rotas) as cliente:
-        arquivos = ingerir_presenca(cliente, "2026-10", tmp_path)
+    with cliente_falso(rotas) as cliente, legado_falso(xml) as legado:
+        arquivos = ingerir_presenca(cliente, legado, "MG", "2026-10", tmp_path)
 
-    sessoes, presentes = arquivos
+    sessoes, presentes, frequencias = arquivos
     assert duckdb.sql(f"select count(*) from '{sessoes}'").fetchall() == [(2,)]
     assert duckdb.sql(f"select id_sessao, id_deputado from '{presentes}'").fetchall() == [(1, 10)]
+    assert duckdb.sql(f"select data, matricula from '{frequencias}'").fetchall() == [
+        (date(2026, 10, 13), 221)
+    ]
 
 
 @pytest.mark.vcr
