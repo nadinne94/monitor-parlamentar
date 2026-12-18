@@ -211,3 +211,21 @@ def test_padrao_faz_cinco_tentativas():
         cliente.get_json("/deputados")
 
     assert len(chamadas) == 5
+
+
+def test_get_xml_devolve_a_raiz_do_documento():
+    def handler(request):
+        return httpx.Response(200, content=b'<?xml version="1.0"?><dia><qtde>1</qtde></dia>')
+
+    with cliente_com(handler) as cliente:
+        raiz = cliente.get_xml("/presencas", params={"data": "15/12/2026"})
+
+    assert raiz.tag == "dia"
+    assert raiz.findtext("qtde") == "1"
+
+
+def test_get_xml_tenta_de_novo_apos_falha_temporaria():
+    respostas = iter([httpx.Response(503), httpx.Response(200, content=b"<dia />")])
+
+    with cliente_com(lambda request: next(respostas)) as cliente:
+        assert cliente.get_xml("/presencas").tag == "dia"
