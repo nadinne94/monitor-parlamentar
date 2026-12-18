@@ -56,12 +56,10 @@ As versões seguem o [roadmap](docs/roadmap.md).
 ### Alterado
 - O deploy guarda as coletas na release, com permissão de escrita restrita ao job que gera o site.
 - A página do deputado exibe o cargo sem gênero.
+- ADR-005 (persistência adiada) substituído pelo ADR-006.
 
 ### Corrigido
 - Restaurado o empacotamento do site no deploy, perdido na mudança de permissões.
-
-### Removido
-- ADR-005 (persistência adiada), substituído pelo ADR-006.
 
 ## [0.1.0] - Incremento 1: deputados de MG
 

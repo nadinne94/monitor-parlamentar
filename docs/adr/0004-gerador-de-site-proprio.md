@@ -1,6 +1,6 @@
 # ADR-004: Gerador de site estático próprio (substitui o Evidence)
 
-- **Status:** Proposto
+- **Status:** Aceito
 - **Data:** 2026-10-30
 - **Decisora:** Nadinne
 - **Substitui:** a decisão sobre o site no [ADR-002](0002-stack-tecnologica.md)
