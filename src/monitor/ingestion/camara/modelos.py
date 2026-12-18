@@ -8,7 +8,7 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from monitor.ingestion.core.privacidade import eh_cpf, mascarar_cpf, mascarar_cpfs_no_texto
 
@@ -151,3 +151,59 @@ class DespesaApi(BaseModel):
         elif dados.get("nomeFornecedor"):
             dados["nomeFornecedor"] = mascarar_cpfs_no_texto(dados["nomeFornecedor"])
         return dados
+
+
+# Serviço antigo (SitCamaraWS): XML, datas no formato brasileiro (ADR-010, seção 3).
+
+
+def data_hora_br(valor: str) -> datetime:
+    """Converte "15/12/2026 09:00:00", o formato do serviço antigo, em datetime."""
+    return datetime.strptime(valor.strip(), "%d/%m/%Y %H:%M:%S")
+
+
+class MatriculaApi(BaseModel):
+    """Um `<deputado>` de `Deputados.asmx/ObterDeputados`: liga a matrícula ao id da API v2."""
+
+    model_config = ConfigDict(extra="ignore", frozen=True, str_strip_whitespace=True)
+
+    matricula: int = Field(gt=0)
+    id_deputado: int = Field(alias="ideCadastro", gt=0)
+    nome: str = Field(alias="nomeParlamentar", min_length=1)
+    sigla_uf: str = Field(alias="uf", min_length=2, max_length=2)
+    condicao: str = ""
+
+
+class SessaoDiaApi(BaseModel):
+    """Um `<sessaoDia>` de `ListarPresencasDia`: a frequência do deputado numa sessão."""
+
+    model_config = ConfigDict(extra="ignore", frozen=True, str_strip_whitespace=True)
+
+    inicio: datetime
+    descricao: str = Field(min_length=1)
+    frequencia: str = Field(min_length=1)
+
+    _inicio = field_validator("inicio", mode="before")(data_hora_br)
+
+
+class FrequenciaDiaApi(BaseModel):
+    """Um `<parlamentar>` de `ListarPresencasDia`: a frequência e a justificativa do dia.
+
+    A justificativa só existe no nível do dia; nas sessões, só presença ou ausência
+    (docs/spikes/s1-presenca.md).
+    """
+
+    model_config = ConfigDict(extra="ignore", frozen=True, str_strip_whitespace=True)
+
+    matricula: int = Field(alias="carteiraParlamentar", gt=0)
+    nome: str = Field(alias="nomeParlamentar", min_length=1)
+    sigla_partido: str = Field(alias="siglaPartido")
+    sigla_uf: str = Field(alias="siglaUF", min_length=2, max_length=2)
+    frequencia_dia: str = Field(alias="descricaoFrequenciaDia", min_length=1)
+    justificativa: str | None = None
+    presenca_externa: int = Field(alias="presencaExterna")
+    sessoes: list[SessaoDiaApi] = Field(alias="sessoesDia", min_length=1)
+
+    @field_validator("justificativa")
+    @classmethod
+    def _vazia_vira_nula(cls, valor: str | None) -> str | None:
+        return valor or None
