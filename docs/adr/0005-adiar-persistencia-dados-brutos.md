@@ -1,6 +1,6 @@
 # ADR-005: Adiar a persistência dos dados brutos no Hugging Face
 
-- **Status:** Aceito
+- **Status:** Substituído pelo [ADR-006](0006-persistencia-em-release-do-github.md)
 - **Data:** 2026-11-02
 - **Decisora:** Nadinne
 - **Altera:** a decisão sobre persistência dos dados brutos no [ADR-002](0002-stack-tecnologica.md)
