@@ -38,6 +38,10 @@ O site é gerado em `build/site/index.html`.
 | `uv run monitor site` | Gera o site estático a partir do banco |
 | `uv run monitor pipeline` | Executa as três etapas em sequência |
 
+Sem `--mes`, `ingest` e `pipeline` processam os últimos 3 meses (5 para as despesas).
+Com `--armazenamento`, cada coleta é guardada na release e, se a API falhar, a última
+coleta guardada é usada no lugar. É assim que o deploy roda.
+
 ## Como contribuir
 
 Todo trabalho entra por pull request. Cada PR precisa passar por três verificações
