@@ -1,0 +1,584 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - application/json
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - www.camara.leg.br
+      user-agent:
+      - monitor-parlamentar (+https://github.com/nadinne94/monitor-parlamentar)
+    method: GET
+    uri: https://www.camara.leg.br/SitCamaraWS/sessoesreunioes.asmx/ListarPresencasDia?data=02%2F09%2F2026&numMatriculaParlamentar=&siglaPartido=&siglaUF=MG
+  response:
+    body:
+      string: "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<dia>\r\n  <data>02/09/2026
+        08:32:01</data>\r\n  <qtdeSessoesDia>2</qtdeSessoesDia>\r\n  <legislatura>57</legislatura>\r\n
+        \ <parlamentares>\r\n    <parlamentar>\r\n      <carteiraParlamentar>221</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>A\xE9cio Neves-PSDB/MG</nomeParlamentar>\r\n      <siglaPartido>PSDB
+        \     </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>222</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Ana Paula Le\xE3o-PP/MG</nomeParlamentar>\r\n      <siglaPartido>PP
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>224</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Ana Pimentel-PT/MG</nomeParlamentar>\r\n      <siglaPartido>PT
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>223</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Andr\xE9 Janones-Rede/MG</nomeParlamentar>\r\n      <siglaPartido>Rede
+        \     </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>226</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Bruno Farias-Republican/MG</nomeParlamentar>\r\n      <siglaPartido>Republican</siglaPartido>\r\n
+        \     <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>230</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>C\xE9lia Xakriab\xE1-PSOL/MG</nomeParlamentar>\r\n
+        \     <siglaPartido>PSOL      </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n
+        \     <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n      <justificativa>\r\n
+        \     </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n      <sessoesDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>232</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Dandara-PT/MG</nomeParlamentar>\r\n      <siglaPartido>PT
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>236</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Delegada Ione-PL/MG</nomeParlamentar>\r\n      <siglaPartido>PL
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>227</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Delegado Marcelo Freitas-Uni\xE3o/MG</nomeParlamentar>\r\n
+        \     <siglaPartido>Uni\xE3o     </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n
+        \     <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n      <justificativa>\r\n
+        \     </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n      <sessoesDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>228</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Diego Andrade-PSD/MG</nomeParlamentar>\r\n      <siglaPartido>PSD
+        \      </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>231</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Dimas Fabiano-PP/MG</nomeParlamentar>\r\n      <siglaPartido>PP
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>233</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Domingos S\xE1vio-PL/MG</nomeParlamentar>\r\n      <siglaPartido>PL
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>229</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Dr. Frederico-PL/MG</nomeParlamentar>\r\n      <siglaPartido>PL
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Aus\xEAncia</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>237</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Duda Salabert-PSOL/MG</nomeParlamentar>\r\n      <siglaPartido>PSOL
+        \     </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>234</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Emidinho Madeira-PL/MG</nomeParlamentar>\r\n      <siglaPartido>PL
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>242</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Eros Biondini-PL/MG</nomeParlamentar>\r\n      <siglaPartido>PL
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>240</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Euclydes Pettersen-Republican/MG</nomeParlamentar>\r\n
+        \     <siglaPartido>Republican</siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n
+        \     <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n      <justificativa>\r\n
+        \     </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n      <sessoesDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>244</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Fred Costa-PRD/MG</nomeParlamentar>\r\n      <siglaPartido>PRD
+        \      </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>246</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Gilberto Abramo-Republican/MG</nomeParlamentar>\r\n
+        \     <siglaPartido>Republican</siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n
+        \     <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n      <justificativa>\r\n
+        \     </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n      <sessoesDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>646</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Glaycon Franco-PSDB/MG</nomeParlamentar>\r\n      <siglaPartido>PSDB
+        \     </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>248</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Greyce Elias-PL/MG</nomeParlamentar>\r\n      <siglaPartido>PL
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>254</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Herc\xEDlio Coelho Diniz-MDB/MG</nomeParlamentar>\r\n
+        \     <siglaPartido>MDB       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n
+        \     <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n      <justificativa>\r\n
+        \     </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n      <sessoesDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>255</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Igor Timo-Uni\xE3o/MG</nomeParlamentar>\r\n      <siglaPartido>Uni\xE3o
+        \    </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>225</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Junio Amaral-PL/MG</nomeParlamentar>\r\n      <siglaPartido>PL
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>256</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Lafayette de Andrada-PL/MG</nomeParlamentar>\r\n      <siglaPartido>PL
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Aus\xEAncia</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>253</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Leonardo Monteiro-PT/MG</nomeParlamentar>\r\n      <siglaPartido>PT
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>243</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Lincoln Portela-PL/MG</nomeParlamentar>\r\n      <siglaPartido>PL
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>251</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Luis Tib\xE9-Avante/MG</nomeParlamentar>\r\n      <siglaPartido>Avante
+        \   </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>238</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Luiz Fernando Faria-Uni\xE3o/MG</nomeParlamentar>\r\n
+        \     <siglaPartido>Uni\xE3o     </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n
+        \     <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n      <justificativa>\r\n
+        \     </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n      <sessoesDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>235</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Marcelo \xC1lvaro Ant\xF4nio-PL/MG</nomeParlamentar>\r\n
+        \     <siglaPartido>PL        </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n
+        \     <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n      <justificativa>\r\n
+        \     </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n      <sessoesDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>239</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>M\xE1rio Heringer-PDT/MG</nomeParlamentar>\r\n      <siglaPartido>PDT
+        \      </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>241</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Mauricio do V\xF4lei-PL/MG</nomeParlamentar>\r\n      <siglaPartido>PL
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>250</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Miguel \xC2ngelo-PT/MG</nomeParlamentar>\r\n      <siglaPartido>PT
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>245</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Misael Varella-PSD/MG</nomeParlamentar>\r\n      <siglaPartido>PSD
+        \      </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>252</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Nely Aquino-Podemos/MG</nomeParlamentar>\r\n      <siglaPartido>Podemos
+        \  </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>247</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Newton Cardoso Jr-MDB/MG</nomeParlamentar>\r\n      <siglaPartido>MDB
+        \      </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>257</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Nikolas Ferreira-PL/MG</nomeParlamentar>\r\n      <siglaPartido>PL
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>259</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Padre Jo\xE3o-PT/MG</nomeParlamentar>\r\n      <siglaPartido>PT
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>249</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Patrus Ananias-PT/MG</nomeParlamentar>\r\n      <siglaPartido>PT
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>263</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Paulo Abi-Ackel-PSDB/MG</nomeParlamentar>\r\n      <siglaPartido>PSDB
+        \     </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>260</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Paulo Guedes-PT/MG</nomeParlamentar>\r\n      <siglaPartido>PT
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>258</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Pedro Aihara-PP/MG</nomeParlamentar>\r\n      <siglaPartido>PP
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>261</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Pinheirinho-PP/MG</nomeParlamentar>\r\n      <siglaPartido>PP
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Aus\xEAncia</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>264</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Rafael Simoes-Uni\xE3o/MG</nomeParlamentar>\r\n      <siglaPartido>Uni\xE3o
+        \    </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>272</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Reginaldo Lopes-PT/MG</nomeParlamentar>\r\n      <siglaPartido>PT
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>268</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Rodrigo de Castro-Uni\xE3o/MG</nomeParlamentar>\r\n
+        \     <siglaPartido>Uni\xE3o     </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n
+        \     <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n      <justificativa>\r\n
+        \     </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n      <sessoesDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>262</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Rog\xE9rio Correia-PT/MG</nomeParlamentar>\r\n      <siglaPartido>PT
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>265</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Ros\xE2ngela Reis-PL/MG</nomeParlamentar>\r\n      <siglaPartido>PL
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>273</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Samuel Viana-Uni\xE3o/MG</nomeParlamentar>\r\n      <siglaPartido>Uni\xE3o
+        \    </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>267</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Stefano Aguiar-PSD/MG</nomeParlamentar>\r\n      <siglaPartido>PSD
+        \      </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>270</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Weliton Prado-PSD/MG</nomeParlamentar>\r\n      <siglaPartido>PSD
+        \      </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>271</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Z\xE9 Silva-Uni\xE3o/MG</nomeParlamentar>\r\n      <siglaPartido>Uni\xE3o
+        \    </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        09:00:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 12:09:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n    <parlamentar>\r\n      <carteiraParlamentar>266</carteiraParlamentar>\r\n
+        \     <nomeParlamentar>Z\xE9 Vitor-PL/MG</nomeParlamentar>\r\n      <siglaPartido>PL
+        \       </siglaPartido>\r\n      <siglaUF>MG</siglaUF>\r\n      <descricaoFrequenciaDia>Presen\xE7a</descricaoFrequenciaDia>\r\n
+        \     <justificativa>\r\n      </justificativa>\r\n      <presencaExterna>0</presencaExterna>\r\n
+        \     <sessoesDia>\r\n        <sessaoDia>\r\n          <inicio>02/09/2026
+        12:09:00</inicio>\r\n          <descricao>EXTRAORDIN\xC1RIA N\xBA 159 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \       <sessaoDia>\r\n          <inicio>02/09/2026 09:00:00</inicio>\r\n
+        \         <descricao>EXTRAORDIN\xC1RIA N\xBA 158 - 02/09/2026</descricao>\r\n
+        \         <frequencia>Presen\xE7a</frequencia>\r\n        </sessaoDia>\r\n
+        \     </sessoesDia>\r\n    </parlamentar>\r\n  </parlamentares>\r\n</dia>"
+    headers:
+      cache-control:
+      - private, max-age=0
+      content-length:
+      - '45134'
+      content-type:
+      - text/xml; charset=utf-8
+      date:
+      - Fri, 18 Dec 2026 22:11:58 GMT
+      server:
+      - envoy
+      transfer-encoding:
+      - chunked
+      vary:
+      - Accept-Encoding
+      x-aspnet-version:
+      - 4.0.30319
+      x-envoy-upstream-service-time:
+      - '16382'
+      x-powered-by:
+      - ASP.NET
+    status:
+      code: 200
+      message: OK
+version: 1

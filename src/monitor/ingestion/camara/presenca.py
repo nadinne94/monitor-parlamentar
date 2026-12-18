@@ -1,15 +1,17 @@
 """Ingestão das sessões do Plenário e dos presentes em cada uma (ver ADR-010).
 
 Grava os eventos do Plenário como a API os entrega, de todos os tipos e situações. Quais sessões
-contam (deliberativas e encerradas) é decidido no dbt, onde ficam os testes das premissas.
+contam (deliberativas e encerradas) é decidido no dbt, onde ficam os testes das premissas. Aqui,
+as deliberativas encerradas só escolhem os dias a consultar no serviço antigo, que é lento.
 """
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pyarrow as pa
 
 from monitor.ingestion.camara.modelos import DeputadoApi, EventoApi
+from monitor.ingestion.camara.servico_antigo import ingerir_frequencias
 from monitor.ingestion.camara.votacoes import ID_PLENARIO
 from monitor.ingestion.core.cliente import ClienteApi
 from monitor.ingestion.core.erros import IngestaoError
@@ -74,6 +76,17 @@ def buscar_sessoes(cliente: ClienteApi, mes: str) -> list[EventoApi]:
     return sessoes
 
 
+def dias_a_consultar(sessoes: list[EventoApi]) -> list[date]:
+    """Os dias com sessão deliberativa encerrada (ADR-010, seções 1 e 3), em ordem."""
+    return sorted(
+        {
+            s.data_hora_inicio.date()
+            for s in sessoes
+            if s.descricao_tipo == TIPO_DELIBERATIVA and s.situacao.startswith("Encerrada")
+        }
+    )
+
+
 def gravar_sessoes(sessoes: list[EventoApi], destino: Path) -> Path:
     """Grava os eventos do Plenário: uma linha por evento."""
     carregado_em = datetime.now(UTC)
@@ -99,11 +112,15 @@ def gravar_presentes(presentes: dict[int, list[DeputadoApi]], destino: Path) -> 
     return gravar_tabela(linhas, ESQUEMA_PRESENTES, destino)
 
 
-def ingerir_presenca(cliente: ClienteApi, mes: str, pasta: Path) -> list[Path]:
-    """Busca os eventos do Plenário no mês e os presentes das sessões deliberativas."""
+def ingerir_presenca(
+    cliente: ClienteApi, legado: ClienteApi, uf: str, mes: str, pasta: Path
+) -> list[Path]:
+    """Sessões e presentes do mês pela API v2; frequência dos dias com sessão pelo serviço
+    antigo (ADR-010, seção 3)."""
     sessoes = buscar_sessoes(cliente, mes)
     presentes = buscar_presentes(cliente, sessoes)
     return [
         gravar_sessoes(sessoes, pasta / f"sessoes_{mes}.parquet"),
         gravar_presentes(presentes, pasta / f"presentes_{mes}.parquet"),
+        ingerir_frequencias(legado, dias_a_consultar(sessoes), uf, mes, pasta),
     ]

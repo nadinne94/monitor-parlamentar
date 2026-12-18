@@ -5,6 +5,7 @@ pelo link `next`. Não conhece nenhum recurso específico (deputados, votações
 """
 
 import time
+import xml.etree.ElementTree as ET
 from collections.abc import Callable, Iterator
 from typing import Any
 
@@ -54,6 +55,14 @@ class ClienteApi:
         self._dormir = dormir
 
     def get_json(self, caminho: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
+        """GET de uma resposta em JSON, com novas tentativas (ver `_get`)."""
+        return self._get(caminho, params).json()
+
+    def get_xml(self, caminho: str, params: dict[str, Any] | None = None) -> ET.Element:
+        """GET de uma resposta em XML, com novas tentativas (ver `_get`). Devolve a raiz."""
+        return ET.fromstring(self._get(caminho, params).content)
+
+    def _get(self, caminho: str, params: dict[str, Any] | None) -> httpx.Response:
         """GET com novas tentativas em falhas temporárias. Erros 4xx falham na hora."""
         tentativas = Retrying(
             stop=stop_after_attempt(self._max_tentativas),
@@ -66,7 +75,7 @@ class ClienteApi:
             with tentativa:
                 resposta = self._http.get(caminho, params=params)
                 resposta.raise_for_status()
-                return resposta.json()
+                return resposta
         raise AssertionError("inalcançável")  # pragma: no cover
 
     def _calcular_espera(self, estado: RetryCallState) -> float:
