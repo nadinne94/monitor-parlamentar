@@ -2,6 +2,7 @@ from datetime import date, datetime
 
 import duckdb
 import httpx
+import pytest
 
 from monitor.ingestion.camara.servico_antigo import (
     URL_SERVICO_ANTIGO,
@@ -155,3 +156,20 @@ def test_mes_sem_dias_grava_arquivo_vazio(tmp_path):
 
     assert arquivo.name == "frequencias_2026-01.parquet"
     assert duckdb.sql(f"select count(*) from '{arquivo}'").fetchall() == [(0,)]
+
+
+@pytest.mark.vcr
+def test_servico_antigo_real_dia_com_duas_sessoes():
+    """02/09/2026: três deputados de MG estiveram em só uma das duas sessões, e o dia marca
+    Presença para os três (docs/spikes/s1-presenca.md)."""
+    with ClienteApi(URL_SERVICO_ANTIGO, timeout=60) as cliente:
+        frequencias = buscar_frequencias_do_dia(cliente, date(2026, 9, 2), "MG")
+
+    em_uma_so = [
+        f
+        for f in frequencias
+        if f.frequencia_dia == "Presença" and {s.frequencia for s in f.sessoes} != {"Presença"}
+    ]
+    assert len(frequencias) == 53
+    assert all(len(f.sessoes) == 2 for f in frequencias)
+    assert len(em_uma_so) == 3
