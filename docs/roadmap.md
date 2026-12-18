@@ -1,6 +1,6 @@
 # Roadmap do MVP
 
-Referências: [ADR-001 Escopo](adr/0001-escopo-do-mvp.md) · [ADR-002 Stack](adr/0002-stack-tecnologica.md) · [ADR-003 Contrato](adr/0003-contrato-canonico.md) · [ADR-004 Site](adr/0004-gerador-de-site-proprio.md) · [ADR-006 Persistência](adr/0006-persistencia-em-release-do-github.md)
+Referências: [ADR-001 Escopo](adr/0001-escopo-do-mvp.md) · [ADR-002 Stack](adr/0002-stack-tecnologica.md) · [ADR-003 Contrato](adr/0003-contrato-canonico.md) · [ADR-004 Site](adr/0004-gerador-de-site-proprio.md) · [ADR-006 Persistência](adr/0006-persistencia-em-release-do-github.md) · [ADR-007 Proposições](adr/0007-tipos-de-proposicao-e-autoria.md) · [ADR-008 Votações](adr/0008-votacoes-nominais.md) · [ADR-009 Despesas](adr/0009-despesas-da-cota-parlamentar.md) · [ADR-010 Presença](adr/0010-presenca-em-plenario.md)
 
 ## Meta
 
@@ -34,7 +34,7 @@ Um incremento só está pronto quando:
 
 Cada spike tem duração máxima de 1 dia e termina com uma nota em `docs/spikes/` registrando o que foi descoberto.
 
-| Spike | Pergunta a responder | Antes de |
+| Spike | Pergunta a responder | Situação |
 |---|---|---|
 | **S1: Presença na API** | Qual endpoint da API da Câmara representa melhor a presença em sessões deliberativas do plenário? Como aparecem ausências justificadas? | Concluído em 16/12/2026 (ver docs/spikes/s1-presenca.md) |
 | **S2: Persistência no Hugging Face** | É possível ler e gravar Parquet num dataset do Hugging Face a partir do GitHub Actions, com token em Secrets? Há limites que afetem o projeto? | Concluído em 05/11/2026 (ver docs/spikes/s2-persistencia.md) |
@@ -48,8 +48,6 @@ Cada spike tem duração máxima de 1 dia e termina com uma nota em `docs/spikes
 ### Incremento 0: Esqueleto andante · `v0.0.1`
 
 **Status:** concluído em 02/11/2026 (`v0.0.1`).
-
-**Estimativa:** 1 a 2 semanas · **Alvo:** meados de novembro/2026
 
 **Objetivo:** provar que o caminho completo funciona, ainda sem dados reais.
 
@@ -78,8 +76,7 @@ Cada spike tem duração máxima de 1 dia e termina com uma nota em `docs/spikes
 - A ingestão consulta os deputados em exercício, sem o parâmetro de legislatura, que entra no Incremento 6 junto com o histórico.
 - Não foi criado um `pipeline.yml` separado: o `deploy.yml` já executa o pipeline completo a cada merge e tem disparo manual (`workflow_dispatch`).
 - A instabilidade da API (respostas 504) apareceu já neste incremento e foi tratada com novas tentativas no cliente e mensagens claras na CLI.
-
-**Estimativa:** 2 semanas · **Alvo:** fim de novembro/2026
+- A primeira versão do `resumo_mensal_parlamentar` não foi criada. Cada métrica ganhou depois um resumo próprio: `resumo_votacoes_mes` (ADR-008), `resumo_despesas_mes` (ADR-009) e, no Incremento 5, `resumo_presenca_mes` (ADR-010).
 
 **Objetivo:** primeira fatia real, que valida a arquitetura inteira.
 
@@ -96,6 +93,7 @@ Cada spike tem duração máxima de 1 dia e termina com uma nota em `docs/spikes
 ---
 
 ### Incremento 2: Proposições · `v0.2.0`
+
 **Status:** concluído em 08/11/2026 (`v0.2.0`).
 
 **Desvios em relação ao plano:**
@@ -105,6 +103,7 @@ Cada spike tem duração máxima de 1 dia e termina com uma nota em `docs/spikes
 - A consulta por UF traz também as proposições em que um deputado de MG é só coautor. A alternativa de uma consulta por deputado não foi necessária.
 - Relatoria e requerimentos procedimentais são coletados e guardados, mas não exibidos no site.
 - O mês corrente aparece como os demais, embora ainda esteja em andamento (ver o backlog).
+- A primeira versão do `resumo_mensal_parlamentar` não foi criada. Cada métrica ganhou depois um resumo próprio: `resumo_votacoes_mes` (ADR-008), `resumo_despesas_mes` (ADR-009) e, no Incremento 5, `resumo_presenca_mes` (ADR-010).
 
 **Antes de começar:**
 - **Resolvido:** tipos de proposição e autoria definidos no ADR-007, a partir do spike S3.
@@ -121,6 +120,7 @@ Cada spike tem duração máxima de 1 dia e termina com uma nota em `docs/spikes
 ---
 
 ### Incremento 3: Votos nominais · `v0.3.0`
+
 **Status:** concluído em 15/11/2026 (`v0.3.0`).
 
 **Desvios em relação ao plano:**
@@ -158,9 +158,6 @@ Cada spike tem duração máxima de 1 dia e termina com uma nota em `docs/spikes
 
 **Resolvido:** despesas da cota definidas no ADR-009, a partir do spike S6
 
-**Estimativa:** 2 semanas · **Alvo:** meados de janeiro/2027
-
-
 **Escopo**
 - Ingestão das despesas da CEAP.
 - `fato_despesa` com contrato e testes (ex.: `valor_liquido >= 0`).
@@ -174,30 +171,36 @@ Cada spike tem duração máxima de 1 dia e termina com uma nota em `docs/spikes
 ---
 
 ### Incremento 5: Presença · `v0.5.0`
-**Estimativa:** 2 semanas · **Alvo:** fim de janeiro/2027
-**Depende de:** S1
 
-**Por que por último:** é a métrica com maior risco de interpretação (ausências justificadas, tipos de sessão). O spike S1 resolve a dúvida técnica cedo; a implementação vem quando o restante já está estável.
+**Status:** em andamento. Spike S1 e ADR-010 concluídos em 16/12/2026; ingestão das sessões e dos presentes do Plenário pela API v2 em 17/12/2026 (#63).
+
+**Estimativa:** 2 semanas · **Alvo:** fim de janeiro/2027
+
+**Por que é a última métrica:** é a de maior risco de interpretação (ausências justificadas, tipos de sessão). O spike S1 resolveu a dúvida técnica cedo; a implementação vem quando o restante já está estável.
 
 **Resolvido:** presença definida no ADR-010, a partir do spike S1.
 
 **Escopo**
-- Ingestão de presença conforme definido no ADR-010.
-- `fato_presenca` com contrato e testes.
-- Resumo: colunas de sessões, presença e ausências justificadas.
-- Site: bloco "Presença", sempre separando ausência justificada de ausência.
+- Ingestão das sessões do Plenário e dos presentes de cada sessão deliberativa (API v2).
+- Ingestão da frequência do dia e da justificativa pelo serviço antigo (`SitCamaraWS`), com a ligação da matrícula ao `id`.
+- Testes de dados para cada premissa do spike (ADR-010, seção 7), incluindo a concordância entre as duas fontes.
+- `fato_presenca` e `resumo_presenca_mes` no contrato canônico (versão 1.4.0), sem `taxa_presenca`.
+- Site: bloco "Presença" em cada mês, com as contagens e a lista das sessões, sempre separando ausência justificada de ausência, sem o motivo da justificativa, sem percentual e com link para o portal da Câmara.
 
 **Pronto quando:** as quatro métricas do ADR-001 aparecem na página de cada deputado.
 
 ---
 
 ### Incremento 6: Operação autônoma · `v1.0.0`
+
+**Status:** Não iniciado.
+
 **Estimativa:** 1 a 2 semanas · **Alvo:** início de fevereiro/2027
 
 **Objetivo:** transformar o sistema em produto que roda sozinho.
 
 **Escopo**
-- `pipeline.yml` agendado semanalmente, reprocessando os últimos 3 meses.
+- `pipeline.yml` agendado semanalmente, reprocessando a janela de cada métrica (3 meses; 5 para as despesas, ADR-009).
 - Falha no pipeline abre automaticamente uma issue no GitHub.
 - Detalhe de cada deputado (endpoint `/deputados/{id}`): preenche `nome_civil`, traz `situacao` e `condicaoEleitoral` (titular ou suplente) e descarta o CPF na ingestão, com teste próprio. Ver `docs/spikes/s0-api-deputados.md`.
 - Página de metodologia no site: o que cada métrica mede, de onde vem, limitações conhecidas e data da última atualização.
@@ -210,6 +213,7 @@ Cada spike tem duração máxima de 1 dia e termina com uma nota em `docs/spikes
 ---
 
 ### Marco: primeiro relatório oficial
+
 **Início de março/2027:** relatório de fevereiro/2027 publicado. A partir daqui, o projeto entra em operação contínua.
 
 ## Depois do MVP (backlog, sem ordem definida)
@@ -228,6 +232,7 @@ Cada item vira um novo incremento, com spike e ADR quando necessário:
 - Publicação dos dados tratados (marts) como dataset aberto no Hugging Face (ver ADR-006).
 - Marcar o mês corrente como parcial no site, enquanto ele estiver em andamento.
 - Histórico no site: mostrar os meses anteriores à janela de reprocessamento, recuperando da release os arquivos já coletados. Hoje o site só mostra os meses coletados na execução (ver a atualização do ADR-009).
+
 ## Revisão do roadmap
 
 Revisar este documento ao fim de cada incremento: atualizar estimativas com o tempo real gasto e reordenar o backlog se necessário. Mudanças de escopo do MVP exigem atualização do ADR-001.
